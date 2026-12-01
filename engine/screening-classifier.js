@@ -87,6 +87,18 @@ class ScreeningClassifier {
   }
 
   /**
+   * Formats a DD/MM/YYYY date string for the target HTML input type.
+   */
+  static formatDateForInput(dateStr, inputType = 'text') {
+    const raw = String(dateStr || '').trim();
+    if (inputType === 'date' && /^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
+      const [dd, mm, yyyy] = raw.split('/');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+    return raw;
+  }
+
+  /**
    * Normalizes question text for robust semantic matching
    */
   static normalize(text) {
@@ -744,7 +756,7 @@ class ScreeningClassifier {
         break;
 
       case this.INTENTS.LAST_WORKING_DAY:
-        proposedAnswer = career.lastWorkingDay || '30/11/2026';
+        proposedAnswer = this.formatDateForInput(career.lastWorkingDay || '14/12/2026', inputType);
         sourceField = 'career.lastWorkingDay';
         break;
 

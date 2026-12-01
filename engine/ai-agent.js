@@ -539,8 +539,8 @@ CAREER SUMMARY:
 • Current CTC: ${career.currentSalaryFormatted || '4.10 LPA'} (numeric: ${career.currentSalaryLPA || 4.1})
 • Expected CTC: ${career.expectedSalaryFormatted || '10.00 LPA'} (numeric: ${career.expectedSalaryLPA || 10}, range: 10 to 11 LPA, minimum: 9 LPA, negotiable: Yes)
 • Monthly Gross Expectation: ₹83,000 (numeric: 83000)
-• Notice Period: 30 days official | Serving Notice: Yes | Last Working Day: 30/11/2026
-• Join in 15 days / immediately: Yes, an earlier release can be negotiated. Official notice is 30 days.
+• Notice Period: ${career.officialNoticePeriodDays || career.noticePeriodDays || 30} days official | Serving Notice: ${career.currentlyServingNotice !== false ? 'Yes' : 'No'} | Last Working Day: ${career.lastWorkingDay || '14/12/2026'}
+• Join in 15 days / immediately: Yes, an earlier release can be negotiated. Official notice is ${career.officialNoticePeriodDays || career.noticePeriodDays || 30} days.
 • Career Gap: No career gap (joined directly after graduation)
 • Reason for Job Change: "Seeking career growth and bigger responsibilities, with greater ownership of design and delivery."
 • Work Preferences: Relocation: Yes | 5 Days Work From Office: Yes | Shifts: Flexible/Rotational/US: Yes | Saturday Working: No | Contract/C2H: No | Third-Party Payroll: Yes
@@ -1596,7 +1596,8 @@ Respond in this JSON format only:
       return { answer: career.reasonForChange || 'Seeking career growth and bigger responsibilities, with greater ownership of design and delivery.', confidence: 0.98, source: 'Semantic Engine — Reason for change', semanticKey, aiPowered: false };
     }
     if (semanticKey === 'intent:last_working_day') {
-      return { answer: this.sanitizeAnswerForInputType(career.lastWorkingDay || '30/11/2026', inputType, options), confidence: 0.98, source: 'Semantic Engine — Last working day', semanticKey, aiPowered: false };
+      const formattedLwd = ScreeningClassifier.formatDateForInput(career.lastWorkingDay || '14/12/2026', inputType);
+      return { answer: this.sanitizeAnswerForInputType(formattedLwd, inputType, options), confidence: 0.98, source: 'Semantic Engine — Last working day', semanticKey, aiPowered: false };
     }
     if (semanticKey === 'intent:serving_notice') {
       return { answer: this.sanitizeAnswerForInputType('Yes', inputType, options), confidence: 0.98, source: 'Semantic Engine — Currently serving notice (Yes)', semanticKey, aiPowered: false };

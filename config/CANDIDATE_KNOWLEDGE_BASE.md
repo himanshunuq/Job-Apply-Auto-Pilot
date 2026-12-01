@@ -1,7 +1,7 @@
 # CANDIDATE KNOWLEDGE BASE (SINGLE SOURCE OF TRUTH) - v2
 
 **Candidate:** Sai Krishna G | **Role:** Full Stack Developer (Angular, Java, Spring Boot, Microservices)  
-**Last Updated:** 31 October 2026
+**Last Updated:** 30 November 2026
 
 ---
 
@@ -76,7 +76,7 @@
 - Monthly expectation: gross ₹83,000 (numeric: 83000)
 - "Is expected CTC negotiable?": Yes, negotiable and open to company standards.
 - Variable pay breakup, hike percentage and any other CTC detail not listed here: `needs_human: true`.
-- **Notice period:** 30 days (official) | Currently serving notice: Yes | **Last Working Day:** 30/11/2026
+- **Notice period:** 30 days (official) | Currently serving notice: Yes | **Last Working Day:** 14/12/2026
 - Offers in hand: None
 - "Can you join in 15 days / immediately?": **Yes**, an earlier release can be negotiated. Official notice is 30 days. Use this wording for text fields.
 - Documents: experience letter and 3 to 6 months of payslips available; Form 16 available; UAN/PF active; relieving letter available on release.
@@ -174,7 +174,7 @@ When asked "Tell me about yourself", "Most challenging project", "Why this role 
 | Expected CTC | 10 / 10 LPA (range 10 to 11) |
 | Notice period | 30 days |
 | Serving notice | Yes |
-| Last working day | 30/11/2026 |
+| Last working day | 14/12/2026 |
 | Career gap | No |
 | Reason for change | Career growth and bigger responsibilities |
 | Relocation, passport, BGV, drug test | Yes |

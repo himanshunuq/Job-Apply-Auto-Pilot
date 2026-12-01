@@ -428,5 +428,15 @@ test('ScreeningClassifier - Typed Question Classification & Answer Engine', asyn
     // 5. GitHub URL isolation
     const ghRes = ScreeningClassifier.classifyAndAnswer('Please provide your GitHub profile link:', profile, [], 'text');
     assert.match(ghRes.answer, /github\.com/i);
+
+    // 6. Last Working Day (14/12/2026 in config/profile.json, DD/MM/YYYY for text & YYYY-MM-DD for date inputs)
+    assert.equal(profile.career.lastWorkingDay, '14/12/2026');
+    const lwdTextRes = ScreeningClassifier.classifyAndAnswer('What is your last working day (LWD)?', profile, [], 'text');
+    assert.equal(lwdTextRes.intent, ScreeningClassifier.INTENTS.LAST_WORKING_DAY);
+    assert.equal(lwdTextRes.answer, '14/12/2026');
+
+    const lwdDateRes = ScreeningClassifier.classifyAndAnswer('What is your last working day?', profile, [], 'date');
+    assert.equal(lwdDateRes.intent, ScreeningClassifier.INTENTS.LAST_WORKING_DAY);
+    assert.equal(lwdDateRes.answer, '2026-12-14');
   });
 });

@@ -2,6 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const CareerSiteBot = require('./career-site-bot');
 const LinkedInPostsScanner = require('./linkedin-posts-scanner');
+const ScreeningClassifier = require('./screening-classifier');
 
 class LinkedInBot {
   constructor(chromeManager, aiAgent, settings, logger, dataStore = null) {
@@ -2061,7 +2062,7 @@ class LinkedInBot {
             const d = String(finalVal).match(/\d+/);
             finalVal = d ? d[0] : String(this.ai?.profile?.career?.noticePeriodDays || 30);
           } else if (isLastWorkingDay) {
-            finalVal = this.ai?.profile?.career?.lastWorkingDay || '30/11/2026';
+            finalVal = ScreeningClassifier.formatDateForInput(this.ai?.profile?.career?.lastWorkingDay || '14/12/2026', fieldInfo.type);
           } else if (isStartDate) {
             if (/date|dd|mm|yyyy/i.test(fieldInfo.placeholder + ' ' + fieldInfo.helperText) || fieldInfo.type === 'date') {
               const d = new Date(Date.now() + 30 * 86400000);
