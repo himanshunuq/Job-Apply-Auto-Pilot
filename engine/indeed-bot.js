@@ -108,8 +108,7 @@ class IndeedBot {
           if (this.shouldStop || totalProcessedCount >= maxApps) break;
 
           const startParam = pageNum > 0 ? `&start=${pageNum * 10}` : '';
-          // sc=0kf%3Aattr%28DSQF7%29%3B filters strictly to "Easily apply" (Apply with Indeed) jobs
-          const searchUrl = `https://in.indeed.com/jobs?q=${encodeURIComponent(query)}&l=India&fromage=${fromage}&sc=0kf%3Aattr%28DSQF7%29%3B&sort=date${startParam}`;
+          const searchUrl = `https://in.indeed.com/jobs?q=${encodeURIComponent(query)}&l=India&fromage=${fromage}&sort=date${startParam}`;
 
           this.logger('action', 'Indeed', `[Query ${sIdx + 1}/${scenarios.length} | Page ${pageNum + 1}] Navigating to: ${searchUrl}`);
           await searchPage.bringToFront();
@@ -163,9 +162,9 @@ class IndeedBot {
           });
 
           if (cards.length === 0) {
-            // If 24h/3d filter returned 0 cards on page 1, retry with 7-day window (still Easily apply only)
+            // If 24h/3d filter returned 0 cards on page 1, retry with 7-day window
             if (pageNum === 0 && (fromage === '1' || fromage === '3')) {
-              const fallbackUrl = `https://in.indeed.com/jobs?q=${encodeURIComponent(query)}&l=India&fromage=7&sc=0kf%3Aattr%28DSQF7%29%3B&sort=date`;
+              const fallbackUrl = `https://in.indeed.com/jobs?q=${encodeURIComponent(query)}&l=India&fromage=7&sort=date`;
               this.logger('info', 'Indeed', `No 24h jobs for "${query}". Trying past 7 days: ${fallbackUrl}`);
               await searchPage.goto(fallbackUrl, { waitUntil: 'domcontentloaded', timeout: 35000 });
               await this.randomDelay(2500, 3500);
@@ -598,6 +597,22 @@ class IndeedBot {
           answer = 'Electronic City, Phase 2, Bengaluru, India';
         } else if (/city/i.test(l)) {
           answer = 'Bengaluru';
+        } else if (/state/i.test(l)) {
+          answer = 'Karnataka';
+        } else if (/country/i.test(l)) {
+          answer = 'India';
+        } else if (/qualification|highest.*degree|education|degree/i.test(l)) {
+          answer = 'Master of Computer Applications (MCA)';
+        } else if (/university|college|institution|school/i.test(l)) {
+          answer = 'Lovely Professional University';
+        } else if (/graduation\s*year|passing\s*year|pass\s*out/i.test(l)) {
+          answer = '2024';
+        } else if (/cgpa|gpa|percentage|marks/i.test(l)) {
+          answer = '7.87';
+        } else if (/current.*company|employer/i.test(l)) {
+          answer = 'Tech Mahindra';
+        } else if (/current.*(?:title|designation|role)/i.test(l)) {
+          answer = 'Associate Software Engineer';
         } else if (/expected.*(?:salary|ctc|compensation|pay)/i.test(l)) {
           answer = q.type === 'number' ? '1000000' : '10 LPA';
         } else if (/current.*(?:salary|ctc|compensation|pay)/i.test(l)) {
@@ -606,6 +621,10 @@ class IndeedBot {
           answer = q.type === 'number' ? '15' : '15 days';
         } else if (/years|experience/i.test(l)) {
           answer = '2';
+        } else if (/sponsorship|visa/i.test(l)) {
+          answer = 'No';
+        } else if (/relocat|commute|authorized|eligible|comfortable|willing|background/i.test(l)) {
+          answer = 'Yes';
         }
       }
       if (!answer) continue;

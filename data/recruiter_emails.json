@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalEmails": 57,
-    "newCount": 32,
+    "totalEmails": 58,
+    "newCount": 33,
     "contactedCount": 25,
     "repliedCount": 0,
     "archivedCount": 0,
@@ -10,11 +10,30 @@
       "Naukri": 18,
       "Foundit": 0,
       "Career Website": 32,
-      "Other": 3
+      "Other": 4
     },
-    "lastUpdated": "2026-12-10T19:03:55.629Z"
+    "lastUpdated": "2026-12-10T19:14:15.259Z"
   },
   "emails": [
+    {
+      "id": "recruiter-1796930055259-m4z3c",
+      "email": "hr@excellisit.com",
+      "recruiterName": "on the",
+      "company": "Excellis IT Pvt Ltd",
+      "jobTitle": "Game Designer – Digital Strategy & Multiplayer Games",
+      "jobTitles": [
+        "Game Designer – Digital Strategy & Multiplayer Games"
+      ],
+      "jobUrl": "https://in.indeed.com/viewjob?jk=cd24e217ae6bcb5e",
+      "platform": "Indeed",
+      "context": "...be considered. Interested candidates can drop their cv at hr@excellisit.com or can contact on the given no. 9330164835 Pay: ₹25,000.0...",
+      "status": "new",
+      "notes": "",
+      "subjectTemplate": "Application for Game Designer – Digital Strategy & Multiplayer Games - Sai Krishna G (3 Yrs Exp | Full Stack Angular & Spring Boot)",
+      "bodyTemplate": "Hi on the,\n\nI hope this email finds you well.\n\nI came across the Game Designer – Digital Strategy & Multiplayer Games opening at Excellis IT Pvt Ltd and wanted to reach out directly to express my strong interest.\n\nHere is a quick summary of my profile:\n• Experience: 3 Years as Full Stack Developer at Tech Mahindra (GE Aerospace Client).\n• Core Tech Stack: Angular 17/18, TypeScript, Java, Spring Boot, Microservices, RESTful APIs, PostgreSQL, AWS Lambda, Docker.\n• Current Location: Hyderabad (Open to Bengaluru, Pune, Remote & Relocation).\n• Notice Period: 30 Days (Currently serving notice period - fast joiner).\n• Portfolio & Projects: https://gsaikrishna-portfolio.netlify.app/\n• LinkedIn: https://www.linkedin.com/in/saikrishnag150\n• GitHub: https://github.com/saikrish150\n\nI have attached my updated resume for your reference. I would love the opportunity to discuss how my hands-on background in enterprise Angular and Spring Boot can add immediate value to Excellis IT Pvt Ltd.\n\nLooking forward to hearing from you!\n\nBest regards,\nSai Krishna G\nPhone: +91 8688373517\nEmail: gsaikrishna150@gmail.com",
+      "foundAt": "2026-12-10T19:14:15.259Z",
+      "lastSeenAt": "2026-12-10T19:14:15.259Z"
+    },
     {
       "id": "recruiter-1796929435629-vgvnm",
       "email": "hemanth.prabhu@athenatec.com",
