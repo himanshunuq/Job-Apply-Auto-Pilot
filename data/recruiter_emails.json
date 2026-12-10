@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalEmails": 58,
-    "newCount": 33,
+    "totalEmails": 59,
+    "newCount": 34,
     "contactedCount": 25,
     "repliedCount": 0,
     "archivedCount": 0,
@@ -10,11 +10,30 @@
       "Naukri": 18,
       "Foundit": 0,
       "Career Website": 32,
-      "Other": 4
+      "Other": 5
     },
-    "lastUpdated": "2026-12-10T19:14:15.259Z"
+    "lastUpdated": "2026-12-10T19:14:44.390Z"
   },
   "emails": [
+    {
+      "id": "recruiter-1796930084390-8sq5k",
+      "email": "rohitkumar.angidi@tessolve.com",
+      "recruiterName": "Hiring Team",
+      "company": "Tessolve Semiconductor Pvt Ltd",
+      "jobTitle": "Android Wi-Fi Developer",
+      "jobTitles": [
+        "Android Wi-Fi Developer"
+      ],
+      "jobUrl": "https://in.indeed.com/viewjob?jk=d94a2a01129add71",
+      "platform": "Indeed",
+      "context": "...Interested candidates can share their updated resumes at: rohitkumar.angidi@tessolve.com Pay: ₹12,000.00 - ₹55,000.00 per month Benefits: Health...",
+      "status": "new",
+      "notes": "",
+      "subjectTemplate": "Application for Android Wi-Fi Developer - Sai Krishna G (3 Yrs Exp | Full Stack Angular & Spring Boot)",
+      "bodyTemplate": "Hi Hiring Team,\n\nI hope this email finds you well.\n\nI came across the Android Wi-Fi Developer opening at Tessolve Semiconductor Pvt Ltd and wanted to reach out directly to express my strong interest.\n\nHere is a quick summary of my profile:\n• Experience: 3 Years as Full Stack Developer at Tech Mahindra (GE Aerospace Client).\n• Core Tech Stack: Angular 17/18, TypeScript, Java, Spring Boot, Microservices, RESTful APIs, PostgreSQL, AWS Lambda, Docker.\n• Current Location: Hyderabad (Open to Bengaluru, Pune, Remote & Relocation).\n• Notice Period: 30 Days (Currently serving notice period - fast joiner).\n• Portfolio & Projects: https://gsaikrishna-portfolio.netlify.app/\n• LinkedIn: https://www.linkedin.com/in/saikrishnag150\n• GitHub: https://github.com/saikrish150\n\nI have attached my updated resume for your reference. I would love the opportunity to discuss how my hands-on background in enterprise Angular and Spring Boot can add immediate value to Tessolve Semiconductor Pvt Ltd.\n\nLooking forward to hearing from you!\n\nBest regards,\nSai Krishna G\nPhone: +91 8688373517\nEmail: gsaikrishna150@gmail.com",
+      "foundAt": "2026-12-10T19:14:44.390Z",
+      "lastSeenAt": "2026-12-10T19:14:44.390Z"
+    },
     {
       "id": "recruiter-1796930055259-m4z3c",
       "email": "hr@excellisit.com",

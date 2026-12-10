@@ -1,9 +1,9 @@
 {
   "summary": {
     "totalApplications": 1000,
-    "matchesFound": 125,
+    "matchesFound": 126,
     "totalApplied": 83,
-    "today": 9,
+    "today": 10,
     "yesterday": 59,
     "thisMonth": 83,
     "previousMonth": 0,
@@ -12,22 +12,22 @@
     "unverifiedSubmissions": 0,
     "byPlatform": {
       "LinkedIn": 111,
-      "Naukri": 867,
+      "Naukri": 865,
       "Foundit": 11,
       "Instahyre": 0,
-      "Indeed": 11,
+      "Indeed": 13,
       "Career Website": 0
     },
     "byStatus": {
+      "MANUAL_ACTION_REQUIRED": 43,
       "applied": 83,
       "APPLIED_CONFIRMED": 83,
-      "MANUAL_ACTION_REQUIRED": 42,
-      "skipped": 875,
-      "SKIPPED_LOW_MATCH": 875
+      "skipped": 874,
+      "SKIPPED_LOW_MATCH": 874
     },
     "recruiterEmails": {
-      "totalEmails": 57,
-      "newCount": 32,
+      "totalEmails": 59,
+      "newCount": 34,
       "contactedCount": 25,
       "repliedCount": 0,
       "archivedCount": 0,
@@ -36,13 +36,59 @@
         "Naukri": 18,
         "Foundit": 0,
         "Career Website": 32,
-        "Other": 3
+        "Other": 5
       },
-      "lastUpdated": "2026-12-10T19:14:06.921Z"
+      "lastUpdated": "2026-12-10T19:14:57.903Z"
     },
-    "lastUpdated": "2026-12-10T19:14:06.921Z"
+    "lastUpdated": "2026-12-10T19:14:57.903Z"
   },
   "applications": [
+    {
+      "id": "indeed-d94a2a01129add71",
+      "platform": "Indeed",
+      "title": "Android Wi-Fi Developer",
+      "company": "Tessolve Semiconductor Pvt Ltd",
+      "location": "Bengaluru, Karnataka",
+      "url": "https://in.indeed.com/viewjob?jk=d94a2a01129add71",
+      "normalizedUrl": "https://in.indeed.com/viewjob?jk=d94a2a01129add71",
+      "matchScore": 90,
+      "overallFitScore": 90,
+      "technicalScore": 90,
+      "experienceCompatibility": "meets_required",
+      "status": "MANUAL_ACTION_REQUIRED",
+      "normalizedStatus": "MANUAL_ACTION_REQUIRED",
+      "skipReason": null,
+      "appliedAt": "2026-12-10T19:14:57.899Z",
+      "timestamp": "2026-12-10T19:14:57.899Z",
+      "directApplicationUrl": "",
+      "applicationMethod": "platform_auto",
+      "questionsAnswered": [],
+      "evaluation": null,
+      "scenario": null
+    },
+    {
+      "id": "indeed-cd24e217ae6bcb5e",
+      "platform": "Indeed",
+      "title": "Game Designer – Digital Strategy & Multiplayer Games",
+      "company": "Excellis IT Pvt Ltd",
+      "location": "Kolkata, West Bengal",
+      "url": "https://in.indeed.com/viewjob?jk=cd24e217ae6bcb5e",
+      "normalizedUrl": "https://in.indeed.com/viewjob?jk=cd24e217ae6bcb5e",
+      "matchScore": 90,
+      "overallFitScore": 90,
+      "technicalScore": 90,
+      "experienceCompatibility": "meets_required",
+      "status": "applied",
+      "normalizedStatus": "APPLIED_CONFIRMED",
+      "skipReason": null,
+      "appliedAt": "2026-12-10T19:14:28.477Z",
+      "timestamp": "2026-12-10T19:14:28.477Z",
+      "directApplicationUrl": "",
+      "applicationMethod": "platform_auto",
+      "questionsAnswered": [],
+      "evaluation": null,
+      "scenario": null
+    },
     {
       "id": "indeed-4002a4867f2980c8",
       "platform": "Indeed",
@@ -31531,87 +31577,6 @@
         "aiPowered": false
       },
       "scenario": "react.js, node.js, express, mongodb, full stack developer"
-    },
-    {
-      "id": "nk-1796921573604-4-17",
-      "platform": "Naukri",
-      "title": "React.js Developer",
-      "company": "Scriptrix",
-      "location": "Kolkata",
-      "url": "https://www.naukri.com/job-listings-react-js-developer-scriptrix-kolkata-3-to-8-years-290425505485",
-      "normalizedUrl": "https://www.naukri.com/job-listings-react-js-developer-scriptrix-kolkata-3-to-8-years-290425505485",
-      "matchScore": 0,
-      "overallFitScore": 0,
-      "technicalScore": 0,
-      "experienceCompatibility": "meets_required",
-      "status": "skipped",
-      "normalizedStatus": "SKIPPED_LOW_MATCH",
-      "skipReason": "External company portal (disabled on Naukri)",
-      "appliedAt": "2026-12-10T16:52:53.604Z",
-      "timestamp": "2026-12-10T16:52:53.604Z",
-      "directApplicationUrl": "https://www.naukri.com/job-listings-react-js-developer-scriptrix-kolkata-3-to-8-years-290425505485",
-      "applicationMethod": "platform_auto",
-      "questionsAnswered": [],
-      "evaluation": null,
-      "scenario": "React.js Developer"
-    },
-    {
-      "id": "nk-1796838558962-2-16",
-      "platform": "Naukri",
-      "title": "Java React Js Developer",
-      "company": "Infosys",
-      "location": "Hybrid - Bengaluru, Hyderabad, Pune",
-      "url": "https://www.naukri.com/job-listings-java-react-js-developer-infosys-hyderabad-pune-bengaluru-3-to-8-years-091026036419",
-      "normalizedUrl": "https://www.naukri.com/job-listings-java-react-js-developer-infosys-hyderabad-pune-bengaluru-3-to-8-years-091026036419",
-      "matchScore": 90,
-      "overallFitScore": 90,
-      "technicalScore": 90,
-      "experienceCompatibility": "meets_required",
-      "status": "applied",
-      "normalizedStatus": "APPLIED_CONFIRMED",
-      "skipReason": null,
-      "appliedAt": "2026-12-09T17:49:18.962Z",
-      "timestamp": "2026-12-09T17:49:18.962Z",
-      "directApplicationUrl": "https://www.naukri.com/job-listings-java-react-js-developer-infosys-hyderabad-pune-bengaluru-3-to-8-years-091026036419",
-      "applicationMethod": "platform_auto",
-      "questionsAnswered": [],
-      "evaluation": {
-        "score": 90,
-        "overallScore": 90,
-        "overallFitScore": 90,
-        "technicalScore": 80,
-        "experienceCompatibility": "meets_required",
-        "experienceRequiredRange": "3-8 years",
-        "isRecommended": true,
-        "isMatch": true,
-        "matchedSkills": [
-          "React Native",
-          "React Native CLI",
-          "React.js",
-          "JavaScript",
-          "React Navigation",
-          "REST APIs",
-          "Jest & React Native Testing Library"
-        ],
-        "missingRequiredSkills": [
-          "angular",
-          "spring"
-        ],
-        "missingPreferredSkills": [
-          "aws"
-        ],
-        "breakdown": {
-          "technical": 80,
-          "experience": 95,
-          "role": 80,
-          "mandatory": 90,
-          "location": 75
-        },
-        "reasoning": "Skills and experience match! Found relevant keywords: React Native, React Native CLI, React.js. Experience alignment: 3-8 years. Recommended for application.",
-        "scoringVersion": "2.0.0",
-        "aiPowered": false
-      },
-      "scenario": "React.js Developer"
     }
   ]
 }
