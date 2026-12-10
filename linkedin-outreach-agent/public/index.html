@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Outreach & Gmail Agent</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    .title h1 { margin: 0; font-size: 20px; }
+    .title p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge { padding: 6px 10px; border-radius: 999px; font-size: 12px; background: #1f2937; border: 1px solid #374151; }
+    .badge.ok { border-color: var(--green); color: #6ee7b7; }
+    .badge.warn { border-color: var(--amber); color: #fcd34d; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 15px; color: #f3f4f6; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    select, input[type="number"], textarea {
+      width: 100%; background: #0f172a; color: var(--text); border: 1px solid #334155;
+      border-radius: 8px; padding: 8px 10px; font-size: 13px;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 13px; }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    button {
+      border: none; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      background: #1f2937; color: var(--text);
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    button.green { background: var(--green); color: #052e16; }
+    button.amber { background: var(--amber); color: #451a03; }
+    button.red { background: var(--red); color: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .stat .k { font-size: 11px; color: var(--muted); }
+    .stat .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .console { background: #050814; border: 1px solid var(--border); border-radius: 10px; padding: 12px; height: 220px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; }
+    .log-info { color: #93c5fd; }
+    .log-success { color: #6ee7b7; }
+    .log-warn { color: #fcd34d; }
+    .log-error { color: #fca5a5; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .pill.SENT { background: #064e3b; color: #6ee7b7; }
+    .pill.DRAFTED { background: #78350f; color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="title">
+        <h1>LinkedIn Outreach & Gmail Cold-Email Agent</h1>
+        <p>Human-like LinkedIn post scanner &rarr; Gemini AI cold email &rarr; Gmail auto-send / draft</p>
+      </div>
+      <div class="badges">
+        <span id="chromeBadge" class="badge warn">Chrome (9223): Checking...</span>
+        <span id="resumeBadge" class="badge warn">Resume: Checking...</span>
+        <button class="primary" onclick="launchChrome()">Launch Chrome (9223)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Agent Controls & Settings</h2>
+
+        <label>LinkedIn Scan Mode</label>
+        <select id="modeSelect">
+          <option value="both">Both (Home Feed + Search Posts)</option>
+          <option value="feed">Home Feed Only</option>
+          <option value="search">Search Posts Only</option>
+        </select>
+
+        <label>Search Queries (one per line)</label>
+        <textarea id="queriesInput"></textarea>
+
+        <label>Daily Email Limit</label>
+        <input id="dailyLimitInput" type="number" min="1" max="100" value="25" />
+
+        <div class="row">
+          <span>Auto-Send Emails (off = Draft in Gmail)</span>
+          <input id="autoSendCheck" type="checkbox" checked />
+        </div>
+        <div class="row">
+          <span>Attach Resume PDF automatically</span>
+          <input id="attachResumeCheck" type="checkbox" checked />
+        </div>
+
+        <div class="btns">
+          <button onclick="saveConfig()">Save Settings</button>
+          <button id="startBtn" class="green" onclick="startBot()">Start Agent</button>
+          <button id="pauseBtn" class="amber" onclick="togglePause()" disabled>Pause</button>
+          <button id="stopBtn" class="red" onclick="stopBot()" disabled>Stop</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stats">
+          <div class="stat"><div class="k">Phase</div><div id="phaseVal" class="v" style="font-size:14px;">idle</div></div>
+          <div class="stat"><div class="k">Posts Scanned</div><div id="scannedVal" class="v">0</div></div>
+          <div class="stat"><div class="k">Relevant Matches</div><div id="matchedVal" class="v">0</div></div>
+          <div class="stat"><div class="k">Sent Today</div><div id="sentTodayVal" class="v">0 / 25</div></div>
+        </div>
+        <h2>Live Activity Console</h2>
+        <div id="consoleBox" class="console"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sent & Drafted Emails History</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>To</th>
+            <th>Role / Author</th>
+            <th>Subject</th>
+            <th>Resume</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let paused = false;
+
+    function addLog(level, text, ts) {
+      const box = document.getElementById('consoleBox');
+      const div = document.createElement('div');
+      div.className = 'log-' + (level || 'info');
+      const time = ts ? new Date(ts).toLocaleTimeString() : new Date().toLocaleTimeString();
+      div.textContent = `[${time}] ${text}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderRecords(records) {
+      const body = document.getElementById('recordsBody');
+      body.innerHTML = '';
+      for (const r of records) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${new Date(r.timestamp).toLocaleString()}</td>
+          <td><strong>${r.to}</strong></td>
+          <td>${r.role || ''}<br><span style="color:#9ca3af">${r.author || ''}</span></td>
+          <td>${r.subject || ''}</td>
+          <td>${r.attachedResume ? 'Yes' : 'No'}</td>
+          <td><span class="pill ${r.status}">${r.status}</span></td>
+        `;
+        body.appendChild(tr);
+      }
+    }
+
+    function updateStatusUI(data) {
+      const s = data.state || {};
+      document.getElementById('phaseVal').textContent = s.currentPhase || 'idle';
+      document.getElementById('scannedVal').textContent = s.scannedPostsCount || 0;
+      document.getElementById('matchedVal').textContent = s.matchedPostsCount || 0;
+      document.getElementById('sentTodayVal').textContent = `${data.sentToday || 0} / ${data.dailyLimit || 25}`;
+
+      paused = Boolean(s.paused);
+      document.getElementById('startBtn').disabled = Boolean(s.running);
+      document.getElementById('pauseBtn').disabled = !s.running;
+      document.getElementById('pauseBtn').textContent = paused ? 'Resume' : 'Pause';
+      document.getElementById('stopBtn').disabled = !s.running;
+    }
+
+    async function refreshAll() {
+      const [statusRes, cfgRes, recRes] = await Promise.all([
+        fetch('/api/status').then(r => r.json()),
+        fetch('/api/config').then(r => r.json()),
+        fetch('/api/records').then(r => r.json())
+      ]);
+
+      const cb = document.getElementById('chromeBadge');
+      cb.textContent = statusRes.chromeOpen ? `Chrome (${statusRes.chromePort}): Connected` : `Chrome (${statusRes.chromePort}): Offline`;
+      cb.className = 'badge ' + (statusRes.chromeOpen ? 'ok' : 'warn');
+
+      const rb = document.getElementById('resumeBadge');
+      rb.textContent = statusRes.resumeFound ? 'Resume PDF: Found' : 'Resume PDF: Missing (place at config/resume.pdf)';
+      rb.className = 'badge ' + (statusRes.resumeFound ? 'ok' : 'warn');
+
+      document.getElementById('modeSelect').value = cfgRes.linkedin?.mode || 'both';
+      document.getElementById('queriesInput').value = (cfgRes.linkedin?.searchQueries || []).join('\n');
+      document.getElementById('dailyLimitInput').value = cfgRes.gmail?.dailyLimit || 25;
+      document.getElementById('autoSendCheck').checked = cfgRes.gmail?.autoSend !== false;
+      document.getElementById('attachResumeCheck').checked = cfgRes.gmail?.attachResume !== false;
+
+      updateStatusUI(statusRes);
+      renderRecords(recRes);
+    }
+
+    async function saveConfig() {
+      const payload = {
+        linkedin: {
+          mode: document.getElementById('modeSelect').value,
+          searchQueries: document.getElementById('queriesInput').value.split('\n').map(s => s.trim()).filter(Boolean)
+        },
+        gmail: {
+          dailyLimit: Number(document.getElementById('dailyLimitInput').value) || 25,
+          autoSend: document.getElementById('autoSendCheck').checked,
+          attachResume: document.getElementById('attachResumeCheck').checked
+        }
+      };
+      await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      addLog('success', 'Settings saved.');
+    }
+
+    async function launchChrome() {
+      addLog('info', 'Launching Chrome on port 9223...');
+      const res = await fetch('/api/chrome/launch', { method: 'POST' }).then(r => r.json());
+      addLog(res.success ? 'success' : 'error', res.message);
+      refreshAll();
+    }
+
+    async function startBot() {
+      await saveConfig();
+      const res = await fetch('/api/start', { method: 'POST' }).then(r => r.json());
+      addLog(res.success ? 'info' : 'warn', res.message);
+    }
+
+    async function togglePause() {
+      await fetch(paused ? '/api/resume' : '/api/pause', { method: 'POST' });
+    }
+
+    async function stopBot() {
+      await fetch('/api/stop', { method: 'POST' });
+    }
+
+    const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const ws = new WebSocket(`${wsProto}//${location.host}`);
+    ws.onmessage = (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.type === 'log') addLog(msg.level, msg.message, msg.timestamp);
+      if (msg.type === 'status') updateStatusUI(msg);
+      if (msg.type === 'record') refreshAll();
+    };
+
+    refreshAll();
+    setInterval(() => fetch('/api/status').then(r => r.json()).then(s => {
+      const cb = document.getElementById('chromeBadge');
+      cb.textContent = s.chromeOpen ? `Chrome (${s.chromePort}): Connected` : `Chrome (${s.chromePort}): Offline`;
+      cb.className = 'badge ' + (s.chromeOpen ? 'ok' : 'warn');
+    }), 5000);
+  </script>
+</body>
+</html>

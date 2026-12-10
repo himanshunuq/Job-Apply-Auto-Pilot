@@ -26,23 +26,25 @@ class ProfileManager {
    */
   static get VERIFIED_BASELINE() {
     return {
-      totalYearsExperience: 2.7,
+      totalYearsExperience: 2.0,
       currentCompany: 'Tech Mahindra',
-      currentClient: 'GE Aerospace',
-      currentSalaryLPA: 3.8,
-      currentSalaryFormatted: '3.80 LPA',
+      currentClient: 'GE Vernova',
+      currentSalaryLPA: 4.35,
+      currentSalaryFormatted: '4.35 LPA',
       expectedSalaryLPA: 10.0,
       expectedSalaryFormatted: '10.00 LPA',
-      officialNoticePeriodDays: 90,
-      negotiableNoticePeriodDays: 45,
+      officialNoticePeriodDays: 15,
+      negotiableNoticePeriodDays: 15,
       willingToRelocate: true,
-      workModePreferences: ['Office', 'Hybrid'],
+      workModePreferences: ['Office', 'Hybrid', 'Remote'],
       preferredCountry: 'India',
       targetRoles: [
-        'Angular Developer',
-        'Java Developer',
-        'Java Full Stack Developer',
+        'React Native Developer',
+        'Mobile Application Developer',
+        'Mobile Developer',
+        'React.js Developer',
         'Frontend Developer',
+        'Software Engineer',
         'Full Stack Developer'
       ]
     };
@@ -78,8 +80,8 @@ class ProfileManager {
     const expectedSal = parseSalary(career.expectedSalaryLPA, ProfileManager.VERIFIED_BASELINE.expectedSalaryLPA);
 
     // Official vs negotiable notice period
-    const officialNotice = parseInt(career.officialNoticePeriodDays || career.noticePeriodDays || 90, 10);
-    const negotiableNotice = parseInt(career.negotiableNoticePeriodDays || 45, 10);
+    const officialNotice = parseInt(career.officialNoticePeriodDays || career.noticePeriodDays || 15, 10);
+    const negotiableNotice = parseInt(career.negotiableNoticePeriodDays || 15, 10);
 
     // Total years experience
     const totalExp = typeof career.totalYearsExperience === 'number'
@@ -106,42 +108,42 @@ class ProfileManager {
       lastUpdated: raw.lastUpdated || new Date().toISOString(),
       personal: {
         ...personal,
-        fullName: personal.fullName || 'Sai Krishna G',
-        firstName: personal.firstName || 'Sai Krishna',
-        lastName: personal.lastName || 'G',
-        email: personal.email || 'gsaikrishna150@gmail.com',
-        phone: personal.phone || '+91 8688373517',
+        fullName: personal.fullName || 'Himanshu Shekhar',
+        firstName: personal.firstName || 'Himanshu',
+        lastName: personal.lastName || 'Shekhar',
+        email: personal.email || 'himanshushekharjh@gmail.com',
+        phone: personal.phone || '+91 8340358451',
         phoneCountryCode: personal.phoneCountryCode || 'India (+91)',
-        phoneDigits: personal.phoneDigits || '8688373517',
-        dateOfBirth: personal.dateOfBirth || '28/01/2002',
+        phoneDigits: personal.phoneDigits || '8340358451',
+        dateOfBirth: personal.dateOfBirth || '',
         gender: personal.gender || 'Male',
         maritalStatus: personal.maritalStatus || 'Single',
-        fatherName: personal.fatherName || 'Gaddula Ushanna',
+        fatherName: personal.fatherName || '',
         nationality: personal.nationality || 'Indian',
         hasPassport: personal.hasPassport !== false,
-        location: personal.location || 'Hyderabad, Telangana, India',
-        city: personal.city || 'Hyderabad',
-        state: personal.state || 'Telangana',
+        location: personal.location || 'Bengaluru, Karnataka, India',
+        city: personal.city || 'Bengaluru',
+        state: personal.state || 'Karnataka',
         country: personal.country || 'India',
-        postalCode: personal.postalCode || '500032',
-        streetAddress: personal.streetAddress || 'Anjaiah nagar, Gachibowli, Hyderabad, Telangana',
-        address: personal.address || 'Anjaiah nagar, Gachibowli, Hyderabad, Telangana - 500032',
-        permanentAddress: personal.permanentAddress || '6-31, potti sri ramulu street, kothakota, wanaparthy district, telangana 509381',
-        linkedInUrl: personal.linkedInUrl || 'https://www.linkedin.com/in/saikrishnag150',
-        githubUrl: personal.githubUrl || 'https://github.com/saikrish150',
-        portfolioUrl: personal.portfolioUrl || 'https://gsaikrishna-portfolio.netlify.app/',
+        postalCode: personal.postalCode || '506100',
+        streetAddress: personal.streetAddress || 'Electronic City, Bengaluru',
+        address: personal.address || 'Electronic City, Bengaluru, Karnataka - 506100',
+        permanentAddress: personal.permanentAddress || '',
+        linkedInUrl: personal.linkedInUrl || '',
+        githubUrl: personal.githubUrl || '',
+        portfolioUrl: personal.portfolioUrl || '',
         resumePath: personal.resumePath || path.join(__dirname, '..', 'config', 'resume.pdf')
       },
       career: {
         ...career,
-        primaryRole: career.primaryRole || 'Full Stack Developer (Angular, Java, Spring Boot)',
+        primaryRole: career.primaryRole || 'React Native Mobile Developer',
         targetRoles: Array.isArray(career.targetRoles) && career.targetRoles.length > 0
           ? career.targetRoles
           : ProfileManager.VERIFIED_BASELINE.targetRoles,
         totalYearsExperience: totalExp,
         currentCompany: career.currentCompany || ProfileManager.VERIFIED_BASELINE.currentCompany,
         currentClient: career.currentClient || ProfileManager.VERIFIED_BASELINE.currentClient,
-        currentDesignation: career.currentDesignation || 'Full Stack Developer',
+        currentDesignation: career.currentDesignation || 'Associate Software Engineer',
         // Separate and typed current vs expected CTC
         currentSalaryLPA: currentSal,
         currentSalaryFormatted: `${currentSal.toFixed(2)} LPA`,
@@ -167,11 +169,11 @@ class ProfileManager {
       projects,
       education: {
         ...education,
-        degree: education.degree || 'B.Tech in Electronics and Communication Engineering',
-        institution: education.institution || 'SRM Institute of Science and Technology, Ramapuram Campus',
-        graduationYear: education.graduationYear || 2023,
-        cgpa: education.cgpa || '8.9 / 10',
-        percentage: education.percentage || '85%',
+        degree: education.degree || 'Master of Computer Applications (MCA)',
+        institution: education.institution || 'Lovely Professional University',
+        graduationYear: education.graduationYear || 2024,
+        cgpa: education.cgpa || '7.87 / 10',
+        percentage: education.percentage || '',
         backlogs: education.backlogs !== undefined ? education.backlogs : 0,
         ssc: education.ssc || {
           school: 'Montessori High School, Alampur',

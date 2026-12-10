@@ -42,6 +42,7 @@ class AutoApplyApp {
     this.chipNaukri = document.getElementById('chip-naukri');
     this.chipFoundit = document.getElementById('chip-foundit');
     this.chipInstahyre = document.getElementById('chip-instahyre');
+    this.chipIndeed = document.getElementById('chip-indeed');
     this.btnCareerAutofill = document.getElementById('btn-career-autofill');
 
     // Stats
@@ -539,6 +540,17 @@ class AutoApplyApp {
         if (this.settings) {
           if (!this.settings.platforms) this.settings.platforms = {};
           this.settings.platforms.instahyre = this.chipInstahyre.classList.contains('active');
+          this.updateSettingsOnServer();
+        }
+      });
+    }
+
+    if (this.chipIndeed) {
+      this.chipIndeed.addEventListener('click', () => {
+        this.chipIndeed.classList.toggle('active');
+        if (this.settings) {
+          if (!this.settings.platforms) this.settings.platforms = {};
+          this.settings.platforms.indeed = this.chipIndeed.classList.contains('active');
           this.updateSettingsOnServer();
         }
       });
@@ -1723,6 +1735,9 @@ class AutoApplyApp {
     if (s.platforms?.instahyre) this.chipInstahyre?.classList.add('active');
     else this.chipInstahyre?.classList.remove('active');
 
+    if (s.platforms?.indeed) this.chipIndeed?.classList.add('active');
+    else this.chipIndeed?.classList.remove('active');
+
     if (this.selectDatePosted) {
       this.selectDatePosted.value = s.search?.datePosted || 'past_24h';
     }
@@ -1782,9 +1797,11 @@ class AutoApplyApp {
         linkedin: this.chipLinkedIn.classList.contains('active'),
         naukri: this.chipNaukri.classList.contains('active'),
         foundit: this.chipFoundit ? this.chipFoundit.classList.contains('active') : false,
-        instahyre: this.chipInstahyre ? this.chipInstahyre.classList.contains('active') : false
+        instahyre: this.chipInstahyre ? this.chipInstahyre.classList.contains('active') : false,
+        indeed: this.chipIndeed ? this.chipIndeed.classList.contains('active') : false
       },
       search: {
+        ...(this.settings.search || {}),
         keywords: document.getElementById('sett-keywords').value.trim(),
         scenarios,
         locations: document.getElementById('sett-locations').value.trim(),

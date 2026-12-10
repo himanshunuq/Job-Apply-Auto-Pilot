@@ -164,8 +164,8 @@ class MatchingEngine {
     const candidateSkillNames = new Set(candidateSkills.map(s => s.name.toLowerCase()));
 
     const isDevOrEngRole = !isNonTech && (
-      /\b(?:software|developer|engineer|backend|back\s*end|full\s*stack|fullstack|frontend|front\s*end|sde|web|programmer)\b/i.test(lowerTitle) ||
-      /\b(?:software\s+engineer|backend\s+developer|full\s+stack|java\s+developer)\b/i.test(lowerText)
+      /\b(?:software|developer|engineer|mobile|react\s*native|react|ios|android|backend|back\s*end|full\s*stack|fullstack|frontend|front\s*end|sde|web|programmer)\b/i.test(lowerTitle) ||
+      /\b(?:software\s+engineer|mobile\s+developer|react\s+native|frontend\s+developer|full\s+stack)\b/i.test(lowerText)
     );
 
     for (const skill of candidateSkills) {
@@ -194,8 +194,8 @@ class MatchingEngine {
     }
 
     // Common stack requirements to check for gaps
-    const requiredChecks = ['angular', 'java', 'spring', 'typescript', 'sql', 'rest'];
-    const preferredChecks = ['docker', 'aws', 'kubernetes', 'kafka', 'graphql', 'ci/cd'];
+    const requiredChecks = ['react native', 'react', 'typescript', 'javascript', 'node', 'rest'];
+    const preferredChecks = ['redux', 'expo', 'mongodb', 'jest', 'ci/cd', 'ios', 'android'];
 
     for (const req of requiredChecks) {
       if (lowerText.includes(req) && !Array.from(candidateSkillNames).some(cs => cs.includes(req))) {
@@ -329,18 +329,18 @@ class MatchingEngine {
     if (isNonTech) return 20;
 
     const tLower = (title || '').toLowerCase();
-    const isDevOrEngRole = /\b(?:software|developer|engineer|backend|back\s*end|full\s*stack|fullstack|frontend|sde|programmer)\b/i.test(tLower);
+    const isDevOrEngRole = /\b(?:software|developer|engineer|mobile|react\s*native|react|ios|android|backend|back\s*end|full\s*stack|fullstack|frontend|sde|programmer)\b/i.test(tLower);
 
     const hasCore = matchedSkills.some(s => 
-      ['Java', 'Angular', 'Spring Boot', 'RESTful APIs & Microservices', 'PostgreSQL & SQL'].includes(s)
+      ['React Native', 'React Native CLI', 'Expo', 'React.js', 'TypeScript', 'JavaScript', 'Node.js', 'REST APIs'].includes(s)
     ) || isDevOrEngRole;
 
     return hasCore ? 90 : 50;
   }
 
-  static evaluateLocationAndWorkMode(location = '', text = '', candidateCity = 'Hyderabad', willingToRelocate = true) {
+  static evaluateLocationAndWorkMode(location = '', text = '', candidateCity = 'Bengaluru', willingToRelocate = true) {
     const locLower = `${location} ${text}`.toLowerCase();
-    const cityLower = (candidateCity || 'hyderabad').toLowerCase();
+    const cityLower = (candidateCity || 'bengaluru').toLowerCase();
 
     if (locLower.includes(cityLower)) return 100; // Local match
     if (locLower.includes('remote') || locLower.includes('hybrid')) return 95;
@@ -373,7 +373,7 @@ class MatchingEngine {
     }
 
     if (!hasRelevantSkills || matchedSkills.length === 0) {
-      return `No matching core skills (Java, Spring Boot, Angular, Backend) detected in job description. Skipped.`;
+      return `No matching core skills (React Native, React.js, TypeScript, Mobile/Frontend) detected in job description. Skipped.`;
     }
 
     if (isRecommended) {

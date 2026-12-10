@@ -87,8 +87,11 @@ class NaukriBot {
     return 'experience=2';
   }
 
-  // Get active scenarios list from settings
+  // Get active scenarios list from settings (prefer naukriSearchQueries if configured)
   getScenarios() {
+    if (this.settings.search?.naukriSearchQueries && Array.isArray(this.settings.search.naukriSearchQueries) && this.settings.search.naukriSearchQueries.length > 0) {
+      return this.settings.search.naukriSearchQueries;
+    }
     if (this.settings.search?.scenarios && Array.isArray(this.settings.search.scenarios) && this.settings.search.scenarios.length > 0) {
       return this.settings.search.scenarios;
     }
@@ -147,13 +150,19 @@ class NaukriBot {
         if (this.shouldStop || totalProcessedCount >= maxApps) break;
 
         const currentScenario = scenarios[sIdx];
-        const scenarioSlug = currentScenario.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const scenarioSlug = currentScenario
+          .toLowerCase()
+          .replace(/\./g, '-dot-')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
 
         for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
           if (this.shouldStop || totalProcessedCount >= maxApps) break;
 
           const pageSlug = pageNum > 1 ? `-${pageNum}` : '';
-          const searchUrl = `https://www.naukri.com/${scenarioSlug}-jobs${pageSlug}${searchQueryParams}`;
+          const kParam = `k=${encodeURIComponent(currentScenario)}`;
+          const allParams = [kParam, ...queryParts].filter(Boolean).join('&');
+          const searchUrl = `https://www.naukri.com/${scenarioSlug}-jobs${pageSlug}?${allParams}`;
 
           this.logger('action', 'Naukri', `[Scenario ${sIdx + 1}/${scenarios.length} | Page ${pageNum}] Navigating to: ${searchUrl}...`);
           await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 35000 });

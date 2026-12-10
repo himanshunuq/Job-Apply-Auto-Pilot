@@ -1,0 +1,43 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 3001
+  },
+  "chrome": {
+    "host": "127.0.0.1",
+    "port": 9223,
+    "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "userDataDir": "~/.linkedin-outreach-chrome-profile"
+  },
+  "linkedin": {
+    "mode": "both",
+    "searchQueries": [
+      "(\"React Native\" OR \"Mobile Developer\") AND (hiring OR opening OR \"send resume\" OR email) NOT (Intern OR Senior OR Lead OR Manager)",
+      "(\"React.js\" OR \"Frontend Developer\" OR \"Software Engineer\") AND (\"React\" OR \"TypeScript\") AND (hiring OR \"send CV\" OR email) NOT (Intern OR Senior OR Lead OR Manager)",
+      "(\"Full Stack\" OR \"MERN\" OR \"Node.js\") AND (\"React\" OR \"React Native\") AND (hiring OR email OR apply) NOT (Intern OR Senior OR Lead OR Manager OR Java)",
+      "(\"React Native\" OR \"React.js\") AND (\"immediate joiner\" OR \"2 years\" OR \"1-3 years\") AND (hiring OR email) NOT (Intern OR Senior OR Lead)"
+    ],
+    "maxPostsPerQuery": 25,
+    "maxFeedScrolls": 30,
+    "scrollStepMinPx": 220,
+    "scrollStepMaxPx": 480,
+    "scrollDelayMinMs": 2200,
+    "scrollDelayMaxMs": 5200
+  },
+  "gmail": {
+    "autoSend": true,
+    "attachResume": true,
+    "dailyLimit": 100,
+    "delayBetweenEmailsMs": 8000
+  },
+  "ai": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "apiKey": "YOUR_GEMINI_API_KEY_HERE"
+  },
+  "profilePath": "../config/profile.json",
+  "resumePaths": [
+    "./config/resume.pdf",
+    "../config/resume.pdf"
+  ]
+}

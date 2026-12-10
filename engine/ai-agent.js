@@ -512,53 +512,50 @@ YOUR CANDIDATE'S STRUCTURED SUMMARY:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 PERSONAL DETAILS:
-• Full Name: ${personal.fullName || 'Sai Krishna G'}
-• First Name: ${personal.firstName || 'Sai Krishna'}
-• Last Name: ${personal.lastName || 'G'}
-• Email: ${personal.email || 'gsaikrishna150@gmail.com'}
-• Phone: ${personal.phone || '+91 8688373517'}
+• Full Name: ${personal.fullName || 'Himanshu Shekhar'}
+• First Name: ${personal.firstName || 'Himanshu'}
+• Last Name: ${personal.lastName || 'Shekhar'}
+• Email: ${personal.email || 'himanshushekharjh@gmail.com'}
+• Phone: ${personal.phone || '+91 8340358451'}
 • Phone Country Code: ${personal.phoneCountryCode || 'India (+91)'}
-• Phone Digits / Mobile: ${personal.phoneDigits || '8688373517'}
-• Location: ${personal.location || 'Hyderabad, Telangana, India'}
-• City: ${personal.city || 'Hyderabad'}
-• State: ${personal.state || 'Telangana'}
+• Phone Digits / Mobile: ${personal.phoneDigits || '8340358451'}
+• Location: ${personal.location || 'Bengaluru, Karnataka, India'}
+• City: ${personal.city || 'Bengaluru'}
+• State: ${personal.state || 'Karnataka'}
 • Country: ${personal.country || 'India'}
-• Postal Code / PIN: ${personal.postalCode || '500081'}
-• Street Address: ${personal.streetAddress || 'Hyderabad, Telangana'}
-• Full Address: ${personal.address || 'Hyderabad, Telangana, India - 500081'}
+• Postal Code / PIN: ${personal.postalCode || '506100'}
+• Street Address: ${personal.streetAddress || 'Electronic City, Bengaluru'}
+• Full Address: ${personal.address || 'Electronic City, Bengaluru, Karnataka - 506100'}
 • Gender: ${personal.gender || 'Male'}
-• LinkedIn: ${personal.linkedInUrl || 'https://linkedin.com'}
-• GitHub: ${personal.githubUrl || 'https://github.com'}
-• Portfolio: ${personal.portfolioUrl || 'https://indianmetroguide.in'}
+• LinkedIn: ${personal.linkedInUrl || ''}
+• GitHub: ${personal.githubUrl || ''}
+• Portfolio: ${personal.portfolioUrl || ''}
 
 CAREER SUMMARY:
-• Current Role: ${career.primaryRole || 'Software Developer'}
-• Total Experience: ${career.totalYearsExperience || 3} years (Integer: ${career.experienceInteger || 3}, Decimal: ${career.experienceDecimal || '2.10'})
-• Current Company: ${career.currentCompany || 'Tech Mahindra'} (client: ${career.currentClient || 'GE Aerospace'}) — First & only employer (DOJ: ${career.dateOfJoining || '28/12/2023'})
-• Current Designation: ${career.currentDesignation || 'Full Stack Developer'}
-• Current CTC: ${career.currentSalaryFormatted || '4.10 LPA'} (numeric: ${career.currentSalaryLPA || 4.1})
-• Expected CTC: ${career.expectedSalaryFormatted || '10.00 LPA'} (numeric: ${career.expectedSalaryLPA || 10}, range: 10 to 11 LPA, minimum: 9 LPA, negotiable: Yes)
-• Monthly Gross Expectation: ₹83,000 (numeric: 83000)
-• Notice Period: ${career.officialNoticePeriodDays || career.noticePeriodDays || 30} days official | Serving Notice: ${career.currentlyServingNotice !== false ? 'Yes' : 'No'} | Last Working Day: ${career.lastWorkingDay || '14/12/2026'}
-• Join in 15 days / immediately: Yes, an earlier release can be negotiated. Official notice is ${career.officialNoticePeriodDays || career.noticePeriodDays || 30} days.
-• Career Gap: No career gap (joined directly after graduation)
-• Reason for Job Change: "Seeking career growth and bigger responsibilities, with greater ownership of design and delivery."
-• Work Preferences: Relocation: Yes | 5 Days Work From Office: Yes | Shifts: Flexible/Rotational/US: Yes | Saturday Working: No | Contract/C2H: No | Third-Party Payroll: Yes
+• Current Role: ${career.primaryRole || 'React Native Mobile Developer'}
+• Total Experience: ${career.totalYearsExperience || 2} years (Integer: ${career.experienceInteger || 2}, Decimal: ${career.experienceDecimal || '2.0'})
+• Current Company: ${career.currentCompany || 'Tech Mahindra'} (client: ${career.currentClient || 'GE Vernova'}) — DOJ: ${career.dateOfJoining || '01/09/2024'}
+• Current Designation: ${career.currentDesignation || 'Associate Software Engineer'}
+• Current CTC: ${career.currentSalaryFormatted || '4.35 LPA'} (numeric: ${career.currentSalaryLPA || 4.35})
+• Expected CTC: ${career.expectedSalaryFormatted || '10.00 LPA'} (numeric: ${career.expectedSalaryLPA || 10}, minimum: ${career.minimumSalaryLPA || 8} LPA, negotiable: Yes)
+• Notice Period: ${career.officialNoticePeriodDays || career.noticePeriodDays || 15} days | Serving Notice: ${career.currentlyServingNotice !== false ? 'Yes' : 'No'}
+• Join in 15 days / immediately: Yes, currently serving 15-day notice period.
+• Career Gap: No career gap
+• Reason for Job Change: "${career.reasonForChange || 'Seeking career growth and high-impact mobile/full-stack engineering opportunities.'}"
+• Work Preferences: Relocation: Yes | Pan India & Remote: Yes | 5 Days Work From Office: Yes | Saturday Working: No | Contract/C2H: No
 • Offers in Hand: None
-• Interview Availability: Fully available for virtual, in-person (face-to-face), and in-office interviews immediately.
-• Background Verification (BGV) & Drug Test: Consents given; experience letter, Form 16, and 3-6 months payslips ready.
+• Interview Availability: Available for both Virtual and In-Person interviews.
+• Background Verification (BGV) & Drug Test: Consents given; experience letter and payslips ready.
 
 TECHNICAL SKILLS:
 ${skills.map(s => `• ${s.name}: ${s.years} years (${s.proficiency})`).join('\n')}
 
-AI & VIBE CODING EXPERTISE (3 YEARS EXPERIENCE - DAILY DAY-TO-DAY USE):
-• Tools & Platforms: Google Antigravity, GitHub Copilot, ChatGPT (OpenAI), Claude (Anthropic), Google Gemini.
-• Workflows: Autonomous AI agents, agentic workflows, conversational LLMs/chats, prompt engineering, and vibe coding (AI-assisted rapid full-stack software development).
-• Experience duration: 3 years of daily hands-on engineering experience.
-• For questions asking about experience with AI, vibe coding, GitHub Copilot, ChatGPT, Claude, Gemini, Antigravity, or AI agents, ALWAYS answer "3" for numeric fields (or "Yes" for Yes/No questions).
+AI & PRODUCTIVITY TOOLS (2 YEARS EXPERIENCE):
+• Tools & Platforms: Generative AI, Agentic AI, Claude, ChatGPT, Prompt Engineering.
+• Experience duration: 2 years of experience in AI-assisted development.
 
 ZERO-EXPERIENCE TECHNOLOGIES (STRICTLY ANSWER "0" OR "No"):
-JUnit, Mockito, React.js, Kubernetes, Kafka, RabbitMQ, Redis, MongoDB, Swagger / OpenAPI, Linux, Python, Django, Flask, C#, .NET, PHP, Ruby, Go, Rust. Any technology not in the knowledge base must also be answered as "0" or "No".
+${(career.zeroExperienceSkills || ['Java', 'Spring Boot', 'Angular', 'Kubernetes', 'Kafka', 'RabbitMQ', 'Django', 'Flask', 'C#', '.NET', 'PHP', 'Ruby', 'Go', 'Rust']).join(', ')}. Any technology not in the knowledge base must also be answered as "0" or "No".
 
 WORK EXPERIENCE:
 ${experience.map(e => `• ${e.title} at ${e.company} (${e.duration})\n  ${e.highlights}`).join('\n\n')}
@@ -567,10 +564,8 @@ PROJECTS:
 ${projects.map(p => `• ${p.name} [${p.techStack}] — ${p.highlights}${p.liveUrl ? ` (${p.liveUrl})` : ''}`).join('\n')}
 
 EDUCATION:
-• ${education.degree || 'B.Tech in Electronics and Communication Engineering'} from ${education.institution || 'SRM Institute of Science and Technology'} (${education.graduationYear || '2023'})
-• CGPA: ${education.cgpa || '8.9/10 (85%)'} | Backlogs: 0 (none, ever) | Full-time
-• 10th (SSC): Montessori High School (2017) — 77%
-• 12th (Intermediate): Narayana Junior College (2019) — 94%
+• ${education.degree || 'Master of Computer Applications (MCA)'} from ${education.institution || 'Lovely Professional University'} (${education.graduationYear || '2024'})
+• CGPA: ${education.cgpa || '7.87 / 10'} | Backlogs: 0 | Full-time
 
 ACHIEVEMENTS & CERTIFICATIONS:
 ${(p.achievements || []).map(a => `• ${a}`).join('\n')}
@@ -686,7 +681,7 @@ OUTPUT FORMAT (JSON ONLY, NO EXTRA TEXT):
       const callStart = Date.now();
       let prompt = `SCREENING QUESTION: "${q}"`;
       if (context.company && context.company !== 'N/A') {
-        prompt += `\nTARGET COMPANY: "${context.company}" (Candidate current/past company: Tech Mahindra / GE Aerospace)`;
+        prompt += `\nTARGET COMPANY: "${context.company}" (Candidate current company: Tech Mahindra / GE Vernova)`;
       }
       if (context.jobTitle && context.jobTitle !== 'N/A') {
         prompt += `\nJOB TITLE: "${context.jobTitle}"`;
@@ -1350,15 +1345,37 @@ Respond in this JSON format only:
         };
       }
 
-      // AI / Vibe Coding / Agents experience (Candidate has 3 years of daily hands-on experience)
+      // AI / Vibe Coding / Agents experience
       const isAiOrVibe = /(?:vibe|vibecoding|whitecoding|aicoding|codingwithai|genai|generativeai|aiagents?|agentic|copilot|githubcopilot|chatgpt|claude|gemini|antigravity|promptengineering|llm)/i.test(targetTech) ||
                          /^ai(?:tools?|agents?|coding|dev)?$/i.test(targetTech);
       if (isAiOrVibe) {
-        const ans = this.sanitizeAnswerForInputType('3', inputType, options);
+        const aiYrs = String(this.profile.career?.aiExperience?.years || this.profile.career?.totalYearsExperience || 2);
+        const ans = this.sanitizeAnswerForInputType(aiYrs, inputType, options);
         return {
           answer: ans,
           confidence: 0.98,
-          source: 'Semantic Engine — AI tools, agents and vibe coding (3 yrs daily hands-on experience)',
+          source: `Semantic Engine — AI tools and prompt engineering (${aiYrs} yrs)`,
+          semanticKey,
+          aiPowered: false
+        };
+      }
+
+      // Generic CV domain experience (Mobile, MERN, iOS, Android, Architecture, Frontend, Backend, Full Stack, Testing)
+      const targetCleanDomain = targetTech.replace(/[^a-z0-9]/g, '');
+      const cvDomains = [
+        'mobile', 'mobiledevelopment', 'mobileapp', 'mobileapplication', 'mobileapplicationdevelopment',
+        'mern', 'mernstack', 'merndevelopment', 'architecture', 'softwarearchitecture', 'mvvm', 'systemdesign',
+        'ios', 'iosdevelopment', 'android', 'androiddevelopment', 'frontend', 'frontenddevelopment',
+        'backend', 'backenddevelopment', 'fullstack', 'fullstackdevelopment', 'web', 'webdevelopment',
+        'app', 'appdevelopment', 'software', 'softwaredevelopment', 'testing', 'unittesting', 'ui', 'uidevelopment'
+      ];
+      if (cvDomains.includes(targetCleanDomain)) {
+        const expVal = String(this.profile.career?.totalYearsExperience || 2);
+        const ans = this.sanitizeAnswerForInputType(expVal, inputType, options);
+        return {
+          answer: ans,
+          confidence: 0.97,
+          source: `Semantic Engine — Candidate CV domain "${targetTech}" (${expVal} yrs)`,
           semanticKey,
           aiPowered: false
         };
@@ -1474,7 +1491,7 @@ Respond in this JSON format only:
       return { answer: this.sanitizeAnswerForInputType(personal.phoneCountryCode || 'India (+91)', inputType, options), confidence: 0.98, source: 'Semantic Engine — Phone Country Code', semanticKey, aiPowered: false };
     }
     if (semanticKey === 'intent:phone_number') {
-      return { answer: this.sanitizeAnswerForInputType(personal.phoneDigits || '8688373517', inputType, options), confidence: 0.98, source: 'Semantic Engine — Phone Number', semanticKey, aiPowered: false };
+      return { answer: this.sanitizeAnswerForInputType(personal.phoneDigits || '8340358451', inputType, options), confidence: 0.98, source: 'Semantic Engine — Phone Number', semanticKey, aiPowered: false };
     }
 
     // Common profile-based long answers. These avoid wasting a Gemini request
@@ -1483,7 +1500,7 @@ Respond in this JSON format only:
         /tech\s*mahindra|ge\s*aerospace|current/i.test(norm)) {
       const current = (this.profile.experience || [])[0] || {};
       return {
-        answer: `As a ${current.title || career.currentDesignation || 'Full Stack Developer'} at ${career.currentCompany || 'Tech Mahindra'} for the GE Aerospace client, ${current.highlights || 'I build Angular and Spring Boot enterprise applications.'}`,
+        answer: `As a ${current.title || career.currentDesignation || 'Associate Software Engineer'} at ${career.currentCompany || 'Tech Mahindra'} for the ${career.currentClient || 'GE Vernova'} client, ${current.highlights || 'I build React Native and React.js applications with TypeScript, Redux Toolkit, and Node.js.'}`,
         confidence: 0.96, source: 'Semantic Engine — Current role summary', semanticKey: 'intent:current_role_summary', aiPowered: false
       };
     }
@@ -1526,18 +1543,18 @@ Respond in this JSON format only:
     }
     if (semanticKey === 'intent:client_handling') {
       const isBoolOrSelect = inputType === 'radio' || inputType === 'select' || (options && options.length > 0);
-      const textAns = 'Yes, I have experience handling client interactions, working directly with GE Aerospace as a client while at Tech Mahindra.';
+      const textAns = 'Yes, I have experience handling client interactions, working directly with GE Vernova as a client while at Tech Mahindra.';
       const ans = isBoolOrSelect ? 'Yes' : textAns;
       return {
         answer: this.sanitizeAnswerForInputType(ans, inputType, options),
         confidence: 0.98,
-        source: 'Semantic Engine — Client handling experience with GE Aerospace (Yes)',
+        source: 'Semantic Engine — Client handling experience with GE Vernova (Yes)',
         semanticKey,
         aiPowered: false
       };
     }
     if (semanticKey === 'intent:state_part_location') {
-      let ans = 'Hyderabad (open to relocate)';
+      let ans = 'Bengaluru (open to relocate)';
       if (options && options.length > 0) {
         const notInStateOpt = options.find(o => /other|not\s*in|outside|none/i.test(o));
         if (notInStateOpt) {
@@ -1791,13 +1808,13 @@ Respond in this JSON format only:
       return { answer: ans, confidence: 0.96, source: 'Local Fallback — Phone Country Code', aiPowered: false };
     }
     if (/phone number|mobile number|contact number|cell phone/i.test(q)) {
-      const ans = this.sanitizeAnswerForInputType(personal.phoneDigits || '8688373517', inputType, options);
+      const ans = this.sanitizeAnswerForInputType(personal.phoneDigits || '8340358451', inputType, options);
       return { answer: ans, confidence: 0.96, source: 'Local Fallback — Phone Number', aiPowered: false };
     }
 
     // 8. Personal identity & Education
     if (/first name|given name/i.test(q)) {
-      const ans = this.sanitizeAnswerForInputType(personal.firstName || 'Sai Krishna', inputType, options);
+      const ans = this.sanitizeAnswerForInputType(personal.firstName || 'Himanshu', inputType, options);
       return { answer: ans, confidence: 0.98, source: 'Local Fallback — First Name', aiPowered: false };
     }
     if (/last name|surname|family name/i.test(q)) {
@@ -1809,7 +1826,7 @@ Respond in this JSON format only:
       return { answer: ans, confidence: 0.98, source: 'Local Fallback — Gender', aiPowered: false };
     }
     if (/university|college|institution|school/i.test(q)) {
-      const ans = this.sanitizeAnswerForInputType(this.profile.education?.institution || 'SRM Institute of Science and Technology', inputType, options);
+      const ans = this.sanitizeAnswerForInputType(this.profile.education?.institution || 'Lovely Professional University', inputType, options);
       return { answer: ans, confidence: 0.95, source: 'Local Fallback — Education Institution', aiPowered: false };
     }
     if (/graduation year|year of graduation|year of passing/i.test(q)) {
@@ -1870,7 +1887,7 @@ Respond in this JSON format only:
     // 8. Cover letter / open-ended
     if (q.includes('cover letter') || q.includes('why are you interested') || q.includes('why should we hire you')) {
       return {
-        answer: `${this.profile.customCoverLetterIntro || ''} I have a proven track record delivering scalable enterprise solutions with Angular and Spring Boot and would be thrilled to contribute to your engineering goals.`,
+        answer: `${this.profile.customCoverLetterIntro || ''} I have 2 years of experience delivering production React Native and React.js applications and would be glad to contribute to your engineering team.`,
         confidence: 0.85,
         source: 'Local Fallback — AI tailored cover statement',
         aiPowered: false
@@ -2276,7 +2293,7 @@ Respond in this JSON format only:
 
   // Interactive diagnostic test to verify AI connection and view prompt/response
   async testGeminiCall(sampleQuestion) {
-    const q = (sampleQuestion || '').trim() || 'How many years of experience do you have with Angular and Java?';
+    const q = (sampleQuestion || '').trim() || 'How many years of experience do you have with React Native and TypeScript?';
     this.aiUnavailableUntil = 0; // Clear throttle for intentional user tests
     this.groqCooldownUntil = 0;
     
@@ -2299,7 +2316,7 @@ Respond in this JSON format only:
     const testContext = {
       platform: 'Dashboard Interactive Tester',
       company: 'Infosys',
-      jobTitle: 'Full Stack Java & Angular Developer'
+      jobTitle: 'React Native Mobile Developer'
     };
 
     console.log(`[AIAgent] Running interactive test call to AI (${this.provider}): "${q}"...`);

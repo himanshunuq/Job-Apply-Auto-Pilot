@@ -32,6 +32,7 @@ class DataStore {
         Naukri: 0,
         Foundit: 0,
         Instahyre: 0,
+        Indeed: 0,
         'Career Website': 0
       },
       byStatus: {},
@@ -119,7 +120,7 @@ class DataStore {
     let unverifiedSubmissions = 0;
     let matchesCount = 0;
 
-    const byPlatform = { LinkedIn: 0, Naukri: 0, Foundit: 0, Instahyre: 0, 'Career Website': 0 };
+    const byPlatform = { LinkedIn: 0, Naukri: 0, Foundit: 0, Instahyre: 0, Indeed: 0, 'Career Website': 0 };
     const byStatus = {};
 
     for (const app of this.applications) {

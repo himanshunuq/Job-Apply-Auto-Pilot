@@ -27,3 +27,8 @@ scratch/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# LinkedIn Outreach Agent secrets, runtime data & dependencies
+linkedin-outreach-agent/node_modules/
+linkedin-outreach-agent/config/config.json
+linkedin-outreach-agent/data/

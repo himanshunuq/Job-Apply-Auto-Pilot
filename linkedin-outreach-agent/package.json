@@ -1,0 +1,16 @@
+{
+  "name": "linkedin-outreach-agent",
+  "version": "1.0.0",
+  "description": "Human-like LinkedIn post scanner & automated Gmail cold-outreach agent",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "puppeteer-core": "^25.16.0",
+    "ws": "^8.22.0"
+  }
+}

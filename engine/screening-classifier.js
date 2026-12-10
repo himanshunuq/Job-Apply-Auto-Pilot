@@ -132,7 +132,8 @@ class ScreeningClassifier {
     if (/\b(?:phone\s*country\s*code|country\s*dial\s*code|dialing\s*code|country\s*code)\b/i.test(norm)) {
       return { intent: this.INTENTS.PHONE_COUNTRY_CODE, confidence: this.CONFIDENCE_LEVELS.HIGH, params: {} };
     }
-    if (/\b(?:phone|mobile|cell|contact\s*number|phone\s*number|mobile\s*number|whatsapp\s*number)\b/i.test(norm)) {
+    if (/\b(?:phone|cell|contact\s*number|phone\s*number|mobile\s*number|whatsapp\s*number)\b/i.test(norm) ||
+        (/\bmobile\b/i.test(norm) && !/\bmobile\s*(?:app|application|dev|developer|development|engineer|engineering|tech|platform|ui|ux|testing)\b/i.test(norm) && !/\b(?:experience|years|yrs)\b/i.test(norm))) {
       return { intent: this.INTENTS.PHONE_NUMBER, confidence: this.CONFIDENCE_LEVELS.HIGH, params: {} };
     }
 
@@ -241,11 +242,13 @@ class ScreeningClassifier {
     }
 
     // 6B. SKILL-SPECIFIC EXPERIENCE
-    const skillExpMatch = norm.match(/(?:years|experience).*(?:with|in|using|on)\s+([a-zA-Z0-9#\+\.\s_-]+)/i) ||
-                          norm.match(/(?:with|in|using|on)\s+([a-zA-Z0-9#\+\.\s_-]+)\s*(?:experience|years)/i);
+    const cleanedForSkill = norm.replace(/\b(?:in\s+)?(?:years|yrs)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+    const skillExpMatch = cleanedForSkill.match(/(?:years|experience).*?\b(?:with|in|using|on)\s+([a-zA-Z0-9#\+\.\s_-]+)/i) ||
+                          cleanedForSkill.match(/\b(?:with|in|using|on)\s+([a-zA-Z0-9#\+\.\s_-]+)\s+(?:experience|years)/i) ||
+                          (!/^(?:how\s+many|what|do\s+you)\b/i.test(cleanedForSkill) && cleanedForSkill.match(/^([a-zA-Z0-9#\+\.\s_-]+?)\s+(?:experience|exp)\b/i));
     if (skillExpMatch && skillExpMatch[1]) {
       const candidateTech = skillExpMatch[1].trim().toLowerCase().replace(/[^a-z0-9#+.]/g, '');
-      const nonSkillWords = ['total', 'overall', 'it', 'software', 'softwaredevelopment', 'fullstack', 'all', 'industry', 'field', 'role', 'programming', 'localcurrency', 'currency', 'salary', 'compensation', 'responsibilities', 'base', 'basesalary', 'years', 'year', 'yrs', 'yr', 'months', 'month'];
+      const nonSkillWords = ['total', 'overall', 'it', 'software', 'all', 'industry', 'field', 'role', 'localcurrency', 'currency', 'salary', 'compensation', 'responsibilities', 'base', 'basesalary', 'years', 'year', 'yrs', 'yr', 'months', 'month', 'relevant', 'work'];
       if (!nonSkillWords.includes(candidateTech) && candidateTech.length > 1) {
         return {
           intent: this.INTENTS.SKILL_EXPERIENCE,
@@ -448,7 +451,7 @@ class ScreeningClassifier {
 
     switch (intent) {
       case this.INTENTS.EMAIL:
-        proposedAnswer = personal.email || 'gsaikrishna150@gmail.com';
+        proposedAnswer = personal.email || 'himanshushekharjh@gmail.com';
         sourceField = 'personal.email';
         break;
 
@@ -479,7 +482,7 @@ class ScreeningClassifier {
         break;
 
       case this.INTENTS.PHONE_NUMBER:
-        proposedAnswer = personal.phoneDigits || '8688373517';
+        proposedAnswer = personal.phoneDigits || '8340358451';
         sourceField = 'personal.phoneDigits';
         break;
 
@@ -651,7 +654,8 @@ class ScreeningClassifier {
                            /(?:vibe|vibecoding|whitecoding|aicoding|codingwithai|genai|generativeai|aiagents?|agentic|copilot|githubcopilot|chatgpt|claude|gemini|antigravity|promptengineering|llm)/i.test(cleanTech) ||
                            /^ai(?:tools?|agents?|coding|dev)?$/i.test(targetTech);
         if (isAiOrVibe) {
-          proposedAnswer = '3';
+          const aiYrs = career.aiExperience?.years !== undefined ? career.aiExperience.years : (career.totalYearsExperience || 2);
+          proposedAnswer = String(aiYrs);
           sourceField = 'career.aiExperience';
           break;
         }
@@ -664,11 +668,17 @@ class ScreeningClassifier {
           break;
         }
 
-        // Check generic role experience (backend, frontend, fullstack)
-        if (cleanTech === 'backend' || targetTech === 'backenddevelopment' || targetTech === 'backend' ||
-            cleanTech === 'frontend' || targetTech === 'frontenddevelopment' || targetTech === 'frontend' ||
-            cleanTech === 'fullstack' || targetTech === 'fullstackdevelopment') {
-          const totExp = career.totalYearsExperience !== undefined ? career.totalYearsExperience : 3;
+        // Check generic role/domain experience (mobile, mern, architecture, ios, android, backend, frontend, fullstack, etc.)
+        const genericDomains = [
+          'backend', 'backenddevelopment', 'frontend', 'frontenddevelopment', 'fullstack', 'fullstackdevelopment',
+          'mobile', 'mobiledevelopment', 'mobileapp', 'mobileapplication', 'mobileapplicationdevelopment',
+          'mern', 'mernstack', 'merndevelopment', 'architecture', 'softwarearchitecture', 'mvvm', 'systemdesign',
+          'ios', 'iosdevelopment', 'android', 'androiddevelopment', 'web', 'webdevelopment',
+          'app', 'appdevelopment', 'software', 'softwaredevelopment', 'coding', 'programming',
+          'testing', 'unittesting', 'ui', 'uidevelopment', 'debugging', 'performanceoptimization'
+        ];
+        if (genericDomains.includes(cleanTech) || genericDomains.includes(targetTech)) {
+          const totExp = career.totalYearsExperience !== undefined ? career.totalYearsExperience : 2;
           proposedAnswer = inputType === 'number' ? String(totExp) : (totExp % 1 === 0 ? String(totExp) : totExp.toFixed(1));
           sourceField = 'career.totalYearsExperience';
           break;
@@ -823,7 +833,7 @@ class ScreeningClassifier {
 
       case this.INTENTS.CLIENT_HANDLING: {
         const isBoolOrSelect = inputType === 'radio' || inputType === 'select' || (options && options.length > 0);
-        proposedAnswer = isBoolOrSelect ? 'Yes' : 'Yes, I have experience handling client interactions, working directly with GE Aerospace as a client while at Tech Mahindra.';
+        proposedAnswer = isBoolOrSelect ? 'Yes' : 'Yes, I have experience handling client interactions, working directly with GE Vernova as a client while at Tech Mahindra.';
         sourceField = 'career.clientHandling';
         break;
       }

@@ -4,6 +4,7 @@ const LinkedInBot = require('./linkedin-bot');
 const NaukriBot = require('./naukri-bot');
 const FounditBot = require('./foundit-bot');
 const InstahyreBot = require('./instahyre-bot');
+const IndeedBot = require('./indeed-bot');
 const DataStore = require('./data-store');
 const EventEmitter = require('events');
 
@@ -64,6 +65,7 @@ class BotOrchestrator extends EventEmitter {
     this.naukriBot = null;
     this.founditBot = null;
     this.instahyreBot = null;
+    this.indeedBot = null;
     this.linkedInPostsScanner = null;
   }
 
@@ -134,6 +136,7 @@ class BotOrchestrator extends EventEmitter {
     if (this.naukriBot) this.naukriBot.stop();
     if (this.founditBot) this.founditBot.stop();
     if (this.instahyreBot) this.instahyreBot.stop();
+    if (this.indeedBot) this.indeedBot.stop();
     if (this.linkedInPostsScanner) this.linkedInPostsScanner.stop();
     this.emit('state_changed', { state: this.state });
     this.log('warning', 'Orchestrator', 'Stopping automation session...');
@@ -257,6 +260,20 @@ class BotOrchestrator extends EventEmitter {
       );
 
       await this.instahyreBot.run((job) => this.handleJobProcessed(job));
+    }
+
+    // 5. Run Indeed if enabled
+    if (this.settings.platforms?.indeed && this.state === 'running') {
+      this.log('info', 'Indeed', 'Starting Indeed (in.indeed.com) Easily Apply automation...');
+      this.indeedBot = new IndeedBot(
+        this.chromeManager,
+        this.aiAgent,
+        this.settings,
+        (lvl, tag, msg) => this.log(lvl, tag, msg),
+        this.dataStore
+      );
+
+      await this.indeedBot.run((job) => this.handleJobProcessed(job));
     }
 
     this.log('success', 'Orchestrator', 'AutoApply session completed all target platforms.');

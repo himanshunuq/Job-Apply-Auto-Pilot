@@ -12,7 +12,7 @@ class LinkedInPostsScanner extends EventEmitter {
     this.recruiterEmails = recruiterEmailsService || (dataStore ? dataStore.recruiterEmails : null);
     this.shouldStop = false;
     this.scannedPostKeys = new Set();
-    this.candidateExp = 3.0; // Sai Krishna G baseline experience
+    this.candidateExp = 2.0; // Himanshu Shekhar baseline experience
   }
 
   stop() {
@@ -91,17 +91,17 @@ class LinkedInPostsScanner extends EventEmitter {
   inferJobTitle(text = '', headline = '') {
     const combined = `${headline} ${text}`.toLowerCase();
 
-    if (combined.includes('angular') && (combined.includes('java') || combined.includes('spring'))) {
-      return 'Full Stack Java & Angular Developer';
+    if (combined.includes('react native')) {
+      return 'React Native Developer';
     }
-    if (combined.includes('angular')) {
-      return 'Angular Developer';
+    if (combined.includes('mobile') && (combined.includes('developer') || combined.includes('engineer'))) {
+      return 'Mobile App Developer';
     }
-    if (combined.includes('java') && combined.includes('spring')) {
-      return 'Java Spring Boot Developer';
+    if (combined.includes('react.js') || combined.includes('reactjs') || combined.includes('react')) {
+      return 'React.js Developer';
     }
-    if (combined.includes('java')) {
-      return 'Java Developer';
+    if (combined.includes('frontend') || combined.includes('front end')) {
+      return 'Frontend Developer';
     }
     if (combined.includes('full stack') || combined.includes('fullstack')) {
       return 'Full Stack Developer';
@@ -144,7 +144,7 @@ class LinkedInPostsScanner extends EventEmitter {
   }
 
   /**
-   * Verifies if post is relevant to Angular / Java / Full Stack technical competencies
+   * Verifies if post is relevant to React Native / React.js / Frontend / Full Stack JS competencies
    */
   isSkillMatch(text = '', headline = '') {
     const combined = `${headline} ${text}`.toLowerCase();

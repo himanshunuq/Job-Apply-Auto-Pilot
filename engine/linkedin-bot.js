@@ -165,8 +165,11 @@ class LinkedInBot {
     return 'f_E=2,3';
   }
 
-  // Get active scenario list from settings
+  // Get active scenario list from settings (prefer Boolean queries for LinkedIn if configured)
   getScenarios() {
+    if (this.settings.search?.linkedinBooleanQueries && Array.isArray(this.settings.search.linkedinBooleanQueries) && this.settings.search.linkedinBooleanQueries.length > 0) {
+      return this.settings.search.linkedinBooleanQueries;
+    }
     if (this.settings.search?.scenarios && Array.isArray(this.settings.search.scenarios) && this.settings.search.scenarios.length > 0) {
       return this.settings.search.scenarios;
     }
@@ -246,7 +249,7 @@ class LinkedInBot {
               const url = window.location.href;
               const isAuthwall = url.includes('authwall') || url.includes('/login') || url.includes('checkpoint');
               const hasSignInBtn = !!document.querySelector('a.nav__button-secondary, .nav__button-tertiary, .sign-in-modal__outlet-btn');
-              const hasLoggedInNav = !!document.querySelector('.global-nav__me, .profile-nav-item, #global-nav, .global-nav__user, button[aria-label*="Me"], img[alt*="Sai Krishna"], .nav-item--me');
+              const hasLoggedInNav = !!document.querySelector('.global-nav__me, .profile-nav-item, #global-nav, .global-nav__user, button[aria-label*="Me"], img[alt*="Himanshu"], .nav-item--me');
               return {
                 isLoggedInDOM: hasLoggedInNav && !hasSignInBtn,
                 isAuthwall
@@ -594,7 +597,7 @@ class LinkedInBot {
                   let description = descEl ? descEl.innerText.trim() : '';
 
                   if (!description || description.length < 25) {
-                    description = `${title} role at ${company} in ${location}. Involves ${scenarioName}, Angular, Java Spring Boot, REST APIs, Microservices development.`;
+                    description = `${title} role at ${company} in ${location}. Involves ${scenarioName}, React Native, React.js, TypeScript, JavaScript, Node.js, REST APIs development.`;
                   }
 
                   return { title, company, location, description };
@@ -2101,7 +2104,7 @@ class LinkedInBot {
             }
           } else if (/portfolio|website/i.test(qText)) {
             if (/^(yes|no|true|false)$/i.test(String(finalVal).trim())) {
-              finalVal = this.ai?.profile?.personal?.portfolioUrl || 'https://gsaikrishna-portfolio.netlify.app/';
+              finalVal = this.ai?.profile?.personal?.portfolioUrl || '';
             }
           } else if (/linkedin/i.test(qText)) {
             if (/^(yes|no|true|false)$/i.test(String(finalVal).trim())) {

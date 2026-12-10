@@ -1,76 +1,78 @@
 {
   "personal": {
-    "fullName": "Sai Krishna G",
-    "firstName": "Sai Krishna",
-    "lastName": "G",
-    "email": "gsaikrishna150@gmail.com",
-    "phone": "+91 8688373517",
+    "fullName": "Himanshu Shekhar",
+    "firstName": "Himanshu",
+    "lastName": "Shekhar",
+    "email": "himanshushekharjh@gmail.com",
+    "phone": "+91 8340358451",
     "phoneCountryCode": "India (+91)",
-    "phoneDigits": "8688373517",
-    "dateOfBirth": "28/01/2002",
+    "phoneDigits": "8340358451",
     "gender": "Male",
-    "maritalStatus": "Single",
-    "fatherName": "Gaddula Ushanna",
     "nationality": "Indian",
     "hasPassport": true,
-    "location": "Hyderabad, Telangana, India",
-    "city": "Hyderabad",
-    "state": "Telangana",
+    "location": "Bengaluru, Karnataka, India",
+    "city": "Bengaluru",
+    "state": "Karnataka",
     "country": "India",
-    "postalCode": "500032",
-    "streetAddress": "Anjaiah nagar, Gachibowli, Hyderabad, Telangana",
-    "address": "Anjaiah nagar, Gachibowli, Hyderabad, Telangana - 500032",
-    "permanentAddress": "6-31, potti sri ramulu street, kothakota, wanaparthy district, telangana 509381",
-    "linkedInUrl": "https://www.linkedin.com/in/saikrishnag150",
-    "githubUrl": "https://github.com/saikrish150",
-    "portfolioUrl": "https://gsaikrishna-portfolio.netlify.app/",
-    "resumePath": "D:\\Downloads\\Projects files\\AutoApply\\config\\resume.pdf"
+    "linkedInUrl": "",
+    "githubUrl": "",
+    "portfolioUrl": "",
+    "resumePath": "/Users/himanshushekhar/Naukari/Auto-Apply/config/resume.pdf",
+    "maritalStatus": "Single",
+    "postalCode": "506100",
+    "streetAddress": "Electronic City, Bengaluru",
+    "address": "Electronic City, Bengaluru, Karnataka - 506100",
+    "dateOfBirth": "",
+    "fatherName": "",
+    "permanentAddress": ""
   },
   "career": {
-    "primaryRole": "Full Stack Developer (Angular, Java, Spring Boot)",
+    "primaryRole": "React Native Mobile Developer",
     "targetRoles": [
-      "Angular Developer",
-      "Java Developer",
-      "Java Full Stack Developer",
-      "Java Backend Developer",
-      "Backend Developer",
-      "Software Engineer",
-      "Software Developer",
+      "React Native Developer",
+      "Mobile Application Developer",
+      "Mobile Developer",
+      "React.js Developer",
       "Frontend Developer",
+      "Software Engineer",
       "Full Stack Developer"
     ],
-    "totalYearsExperience": 3,
-    "experienceInteger": 3,
-    "experienceDecimal": "2.10",
-    "dateOfJoining": "28/12/2023",
-    "lastWorkingDay": "14/12/2026",
+    "totalYearsExperience": 2,
+    "experienceInteger": 2,
+    "experienceDecimal": "2.0",
+    "dateOfJoining": "01/09/2024",
     "careerGap": "No",
-    "reasonForChange": "Seeking career growth and bigger responsibilities, with greater ownership of design and delivery.",
+    "reasonForChange": "Seeking career growth and high-impact mobile/full-stack engineering opportunities.",
     "currentCompany": "Tech Mahindra",
-    "currentClient": "GE Aerospace",
-    "currentDesignation": "Full Stack Developer",
-    "currentSalaryLPA": 4.1,
-    "currentSalaryFormatted": "4.10 LPA",
+    "currentClient": "GE Vernova",
+    "currentDesignation": "Associate Software Engineer",
+    "currentSalaryLPA": 4.35,
+    "currentSalaryFormatted": "4.35 LPA",
     "expectedSalaryLPA": 10,
     "expectedSalaryFormatted": "10.00 LPA",
-    "minimumSalaryLPA": 9,
-    "monthlyInHandExpectation": 83000,
-    "officialNoticePeriodDays": 30,
-    "negotiableNoticePeriodDays": 30,
-    "noticePeriodDays": 30,
+    "minimumSalaryLPA": 8,
+    "officialNoticePeriodDays": 15,
+    "negotiableNoticePeriodDays": 15,
+    "noticePeriodDays": 15,
     "currentlyServingNotice": true,
-    "noticePeriodDescription": "30 days official (30 days negotiable)",
+    "noticePeriodDescription": "15 days official (15 days negotiable)",
     "willingToRelocate": true,
     "fiveDaysInOffice": true,
     "saturdayWorking": false,
     "contractOrC2H": false,
-    "thirdPartyPayroll": true,
+    "thirdPartyPayroll": false,
     "preferredLocations": [
-      "Hyderabad",
       "Bengaluru",
+      "Hyderabad",
       "Pune",
+      "Delhi NCR",
+      "Noida",
+      "Gurugram",
+      "Mumbai",
       "Chennai",
-      "Remote"
+      "Kolkata",
+      "Remote",
+      "Pan India"
     ],
     "workModePreferences": [
       "Office",
@@ -79,39 +81,29 @@
     ],
     "needsVisaSponsorship": false,
     "workAuthorization": "Indian Citizen / Authorized to work without restriction",
-    "shiftPreference": "Flexible / Day, Rotational or US Overlap / Night Shifts",
+    "shiftPreference": "Flexible / Day",
     "offersInHand": "None",
-    "interviewAvailability": "Available for both Virtual and In-Person interviews on any dates immediately",
+    "interviewAvailability": "Available for both Virtual and In-Person interviews",
     "aiExperience": {
-      "years": 3,
+      "years": 2,
       "proficiency": "Expert",
       "tools": [
-        "Google Antigravity",
-        "GitHub Copilot",
-        "ChatGPT (OpenAI)",
-        "Claude (Anthropic)",
-        "Google Gemini",
-        "AI Agents",
-        "Conversational LLMs / Chats"
+        "Claude",
+        "ChatGPT",
+        "Generative AI",
+        "Agentic AI"
       ],
-      "vibeCodingYears": 3,
+      "vibeCodingYears": 2,
       "dailyUsage": true,
-      "description": "3 years of daily hands-on experience using AI agents (Google Antigravity, GitHub Copilot, ChatGPT, Claude, Google Gemini) for vibe coding, rapid full-stack prototyping, code generation, refactoring, and automated workflows."
+      "description": "2 years of experience using Generative AI and Agentic AI tools (Claude, ChatGPT) for AI-assisted development and prompt engineering."
     },
     "zeroExperienceSkills": [
-      "JUnit",
-      "Mockito",
-      "React.js",
-      "React",
+      "Java",
+      "Spring Boot",
+      "Angular",
       "Kubernetes",
       "Kafka",
       "RabbitMQ",
-      "Redis",
-      "MongoDB",
-      "Swagger",
-      "OpenAPI",
-      "Linux",
-      "Python",
       "Django",
       "Flask",
       "C#",
@@ -120,179 +112,388 @@
       "Ruby",
       "Go",
       "Rust"
-    ]
+    ],
+    "lastWorkingDay": ""
   },
   "skills": [
     {
-      "name": "Java",
-      "years": 3,
+      "name": "React Native",
+      "years": 2,
       "proficiency": "Expert"
     },
     {
-      "name": "Spring Boot",
-      "years": 3,
+      "name": "React Native CLI",
+      "years": 2,
       "proficiency": "Expert"
     },
     {
-      "name": "Spring MVC",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "Spring Security / JWT",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "Hibernate / JPA",
-      "years": 3,
+      "name": "Expo",
+      "years": 2,
       "proficiency": "Advanced"
     },
     {
-      "name": "Microservices",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "REST APIs",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "Maven",
-      "years": 3,
-      "proficiency": "Advanced"
-    },
-    {
-      "name": "Angular",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "TypeScript",
-      "years": 3,
+      "name": "React.js",
+      "years": 2,
       "proficiency": "Expert"
     },
     {
       "name": "JavaScript",
-      "years": 3,
+      "years": 2,
+      "proficiency": "Expert"
+    },
+    {
+      "name": "TypeScript",
+      "years": 2,
+      "proficiency": "Expert"
+    },
+    {
+      "name": "Redux Toolkit",
+      "years": 2,
+      "proficiency": "Expert"
+    },
+    {
+      "name": "Context API",
+      "years": 2,
+      "proficiency": "Expert"
+    },
+    {
+      "name": "React Navigation",
+      "years": 2,
       "proficiency": "Expert"
     },
     {
       "name": "HTML5 & CSS3",
-      "years": 3,
+      "years": 2,
       "proficiency": "Expert"
     },
     {
-      "name": "NgRx, RxJS, Signals",
-      "years": 3,
+      "name": "Material UI",
+      "years": 2,
       "proficiency": "Advanced"
     },
     {
-      "name": "SQL, PostgreSQL, MySQL",
-      "years": 3,
+      "name": "Node.js",
+      "years": 2,
       "proficiency": "Advanced"
     },
     {
-      "name": "Git / GitHub, Postman",
-      "years": 3,
+      "name": "Express.js",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "REST APIs",
+      "years": 2,
       "proficiency": "Expert"
     },
     {
-      "name": "Agile / Scrum / Jira",
-      "years": 3,
-      "proficiency": "Advanced"
-    },
-    {
-      "name": "AWS (Lambda, S3)",
+      "name": "WebSocket",
       "years": 2,
       "proficiency": "Intermediate"
     },
     {
-      "name": "Docker, Jenkins, CI/CD",
+      "name": "Axios",
       "years": 2,
-      "proficiency": "Intermediate"
+      "proficiency": "Expert"
     },
     {
-      "name": "Supabase",
+      "name": "JWT Authentication",
       "years": 2,
       "proficiency": "Advanced"
     },
     {
-      "name": "AI-Assisted Coding / Vibe Coding",
-      "years": 3,
+      "name": "MongoDB / Mongoose",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "SQL / SQLite",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Realm DB",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "MMKV & AsyncStorage",
+      "years": 2,
       "proficiency": "Expert"
     },
     {
-      "name": "GitHub Copilot",
-      "years": 3,
+      "name": "iOS & Android Native Modules",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Reanimated & Skia",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Jest & React Native Testing Library",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Google Play Console & App Store Connect",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "CI/CD (Bitrise)",
+      "years": 2,
+      "proficiency": "Intermediate"
+    },
+    {
+      "name": "Git, GitHub, JIRA, Postman",
+      "years": 2,
       "proficiency": "Expert"
     },
     {
-      "name": "ChatGPT",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "Claude (Anthropic)",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "Google Gemini",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "Google Antigravity",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "AI Agents & Autonomous Workflows",
-      "years": 3,
-      "proficiency": "Expert"
-    },
-    {
-      "name": "Generative AI & LLMs",
-      "years": 3,
+      "name": "Generative AI & Agentic AI",
+      "years": 2,
       "proficiency": "Expert"
     },
     {
       "name": "Prompt Engineering",
-      "years": 3,
+      "years": 2,
       "proficiency": "Expert"
+    },
+    {
+      "name": "FireBase",
+      "years": 2,
+      "proficiency": "Intermediate"
+    },
+    {
+      "name": "Mobile Development",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Mobile Application Development",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "iOS Development",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Android Development",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "iOS",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Android",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "MERN",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "MERN Stack",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "MERN Development",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Software Architecture",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Architecture",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "MVVM",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "System Design",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "DSA",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "SOLID Principles",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Unit Testing",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Debugging",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Performance Optimization",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Deep Linking",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Push Notifications",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Android Studio",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Xcode",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "OAuth 2.0",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Git",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "GitHub",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "JIRA",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Postman",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Figma",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Agile",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Scrum",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "HTML",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "CSS",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "React Hooks",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "File Upload",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Camera & Media Integration",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Full Stack Development",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Frontend Development",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Backend Development",
+      "years": 2,
+      "proficiency": "Advanced"
+    },
+    {
+      "name": "Web Development",
+      "years": 2,
+      "proficiency": "Advanced"
     }
   ],
   "experience": [
     {
-      "title": "Full Stack Developer",
-      "company": "Tech Mahindra (GE Aerospace Client)",
-      "duration": "Dec 2023 – Present",
-      "highlights": "Delivered features across 8+ enterprise applications integrating Angular frontends with Spring Boot backend services using daily AI-assisted engineering and vibe coding (Google Antigravity, GitHub Copilot, ChatGPT, Claude). Automated access management for 3,000+ users via Java/Spring Boot REST APIs and AWS Lambda. Built hierarchical date-tree filters and automated data-entry workflows."
+      "title": "Associate Software Engineer",
+      "company": "Tech Mahindra (Client: GE Vernova, Mobile Developer)",
+      "duration": "March 2025 – Present",
+      "location": "Bengaluru, India",
+      "highlights": "Built cross-platform React Native app with Context API across 15+ screens; engineered dynamic form engine with conditional logic (8 operators), repeatable tables, and 10+ field types; implemented offline-first architecture with Realm DB (6 schemas), MMKV, and outbox sync; integrated Camera, Document Picker, Signature Canvas, Geolocation, ML Kit Text Recognition, and Reanimated/Skia Annotation Editor; built concurrency-safe OAuth 2.0 token refresh, Deep Linking, Android/iOS store deployments, and 20+ Jest/React Native Testing Library test files."
+    },
+    {
+      "title": "Associate Software Engineer",
+      "company": "Tech Mahindra",
+      "duration": "Sep 2024 – Feb 2025",
+      "location": "Bengaluru, India",
+      "highlights": "Developed responsive web interfaces for Drona vehicle equipments portal using React.js, HTML, CSS, and JavaScript across 5+ devices (+25% usability); built modular UI components with Material UI and Redux (+35% frontend performance)."
     }
   ],
   "projects": [
     {
-      "name": "Indian Metro Guide",
-      "techStack": "Angular 17, Leaflet, Antigravity AI",
-      "liveUrl": "https://indianmetroguide.in/",
-      "highlights": "Metro route-planning web app used by 6,000+ users with 5M+ Google Search impressions through organic SEO."
-    },
-    {
-      "name": "Hotelytics",
-      "techStack": "Angular 18, Supabase, PostgreSQL",
-      "liveUrl": "https://hotelytics.netlify.app/login",
-      "highlights": "Multi-tenant hotel management SaaS digitizing front-desk operations, guest tracking, and financial analytics dashboards."
+      "name": "WavePlay – Full-Stack Music Streaming App",
+      "techStack": "React Native, React Navigation, Axios, AsyncStorage, React Native Track Player, Node.js, Express.js, MongoDB/Mongoose, JWT, ImageKit, Nodemailer",
+      "highlights": "Cross-platform React Native music streaming app backed by a Node.js/Express.js and MongoDB/Mongoose API with JWT authentication, file uploads, ImageKit, and Nodemailer."
     }
   ],
   "education": {
-    "degree": "B.Tech in Electronics and Communication Engineering",
-    "institution": "SRM Institute of Science and Technology, Ramapuram Campus",
-    "graduationYear": 2023,
-    "cgpa": "8.9 / 10",
-    "percentage": "85%",
+    "degree": "Master of Computer Applications (MCA)",
+    "institution": "Lovely Professional University",
+    "location": "Phagwara, Punjab",
+    "duration": "Jun 2022 – May 2024",
+    "graduationYear": 2024,
+    "cgpa": "7.87 / 10",
     "backlogs": 0,
+    "percentage": "85%",
     "ssc": {
       "school": "Montessori High School, Alampur",
       "board": "SSC",
@@ -308,600 +509,576 @@
     }
   },
   "achievements": [
-    "Formally recognized by management with Pat on the Back award for outstanding performance and project contributions at Tech Mahindra (GE Aerospace Client).",
-    "Mentored junior developers in Angular development practices, improving team code quality and delivery efficiency.",
-    "Solved 250+ Data Structures & Algorithms problems on LeetCode.",
-    "Certified in SQL (Coursera) and Angular & Spring Boot Development (Udemy)."
+    "Solved 200+ programming challenges on GeeksforGeeks and InterviewBit — HackerRank 4-star rating",
+    "Published research paper on IoT Smart Soil Moisture Monitoring with Weather API integration (2024)"
   ],
   "certifications": [
-    "Certified in SQL (Coursera)",
-    "Certified in Angular & Spring Boot Development (Udemy)"
+    "Meta Front-End Developer Professional (Coursera)",
+    "Generative AI (Instabase)",
+    "C++, Python (GeeksforGeeks)",
+    "Networking Basics (CISCO)"
   ],
   "screeningQA": [
     {
-      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*(?:vibe\\s*coding|white\\s*coding|ai\\s*coding|coding\\s*with\\s*ai)|(?:vibe\\s*coding|white\\s*coding|ai\\s*coding|coding\\s*with\\s*ai).*(?:years|experience)",
+      "pattern": "level.*proficiency.*hindi",
       "answerType": "fixed",
-      "defaultAnswer": "3",
-      "notes": "3 years of experience in vibe coding and AI-assisted engineering",
-      "updatedAt": "2026-11-13T20:10:00.000Z"
+      "defaultAnswer": "Professional",
+      "notes": "Learned from screening Q: \"What is your level of proficiency in Hindi?\"",
+      "updatedAt": "2026-12-10T18:04:23.376Z"
     },
     {
-      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*(?:chatgpt|chat\\s*gpt|copilot|github\\s*copilot|claude|gemini|antigravity|ai\\s*agents?|generative\\s*ai|gen\\s*ai|llms?)|(?:chatgpt|chat\\s*gpt|copilot|github\\s*copilot|claude|gemini|antigravity|ai\\s*agents?|generative\\s*ai|gen\\s*ai|llms?).*(?:years|experience)",
+      "pattern": "proficiency.*english",
       "answerType": "fixed",
-      "defaultAnswer": "3",
-      "notes": "3 years of experience with AI models, agents, ChatGPT, Copilot, Claude, Gemini, Antigravity",
-      "updatedAt": "2026-11-13T20:10:00.000Z"
+      "defaultAnswer": "Professional",
+      "notes": "Learned from screening Q: \"What is your proficiency in English?\"",
+      "updatedAt": "2026-12-10T18:04:08.159Z"
     },
     {
-      "pattern": "(?:do\\s*you\\s*(?:have|use)|experience\\s*(?:with|in|using)|familiar.*(?:with)?|hands[- ]on).*(?:vibe\\s*coding|white\\s*coding|ai\\s*tools?|ai\\s*agents?|copilot|github\\s*copilot|chatgpt|claude|gemini|antigravity|generative\\s*ai|gen\\s*ai|llms?)",
+      "pattern": "own.*laptop.*work",
       "answerType": "fixed",
       "defaultAnswer": "Yes",
-      "notes": "Affirmative familiarity & daily usage of AI tools, vibe coding, and autonomous agents",
-      "updatedAt": "2026-11-13T20:10:00.000Z"
+      "notes": "Learned from screening Q: \"Do you have your own laptop to work?\"",
+      "updatedAt": "2026-12-10T18:03:48.876Z"
     },
     {
-      "pattern": "would.*open.*committing.*one-year",
+      "pattern": "earliest.*start.*date",
       "answerType": "fixed",
-      "defaultAnswer": "Yes",
-      "notes": "Learned from screening Q: \"Would you be open to committing to a one-year employment bon\"",
-      "updatedAt": "2026-11-02T14:50:35.882Z"
+      "defaultAnswer": "with in 15-20 days",
+      "notes": "Learned from screening Q: \"Earliest start date?\"",
+      "updatedAt": "2026-12-10T18:03:27.393Z"
     },
     {
-      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*coding|coding.*(?:years|experience)",
+      "pattern": "sign.*bond.*years",
       "answerType": "fixed",
-      "defaultAnswer": "3",
-      "notes": "Learned from screening Q: \"How many years of experience do you have in Coding?\"",
-      "updatedAt": "2026-11-02T14:50:20.077Z"
+      "defaultAnswer": "yes",
+      "notes": "Learned from screening Q: \"Are you ok to sign a Bond for 3 Years?\"",
+      "updatedAt": "2026-12-10T18:02:57.399Z"
     },
     {
-      "pattern": "ever.*been.*employed.*precisely",
-      "answerType": "fixed",
-      "defaultAnswer": "No",
-      "notes": "Learned from screening Q: \"Have you ever been employed at Precisely?\"",
-      "updatedAt": "2026-11-01T06:35:21.841Z"
-    },
-    {
-      "pattern": "financial.*expectations.*monthly.*gross",
-      "answerType": "fixed",
-      "defaultAnswer": "83000",
-      "notes": "Learned from screening Q: \"What are your financial expectations (monthly gross)?\"",
-      "updatedAt": "2026-10-31T06:55:45.804Z"
-    },
-    {
-      "pattern": "scale.*1–10.*how.*would",
+      "pattern": "less.*than.*year",
       "answerType": "fixed",
       "defaultAnswer": "2",
-      "notes": "Learned from screening Q: \"On a scale of 1–10, how would you rate your expertise in Pyt\"",
-      "updatedAt": "2026-10-31T06:55:37.005Z"
+      "notes": "Learned from screening Q: \"Less than 1 year\"",
+      "updatedAt": "2026-12-10T18:02:50.107Z"
     },
     {
-      "pattern": "how.*many.*projects.*from",
+      "pattern": "this.*contract-to-hire.*role.*months",
+      "answerType": "fixed",
+      "defaultAnswer": "yes",
+      "notes": "Learned from screening Q: \"This is a contract-to-hire role 3 months on contract, then f\"",
+      "updatedAt": "2026-12-10T18:02:25.177Z"
+    },
+    {
+      "pattern": "rating.*coding.*development.*out",
+      "answerType": "fixed",
+      "defaultAnswer": "4",
+      "notes": "Learned from screening Q: \"Rating in coding or development out of 5?\"",
+      "updatedAt": "2026-12-10T18:02:13.813Z"
+    },
+    {
+      "pattern": "use.*tools.",
+      "answerType": "fixed",
+      "defaultAnswer": "Using from 2 year for building project",
+      "notes": "Learned from screening Q: \"I do not use AI tools.\"",
+      "updatedAt": "2026-12-10T18:01:59.866Z"
+    },
+    {
+      "pattern": "years.*full-stack.*development.*experience",
+      "answerType": "fixed",
+      "defaultAnswer": "no",
+      "notes": "Learned from screening Q: \"Do you have 5+ years of full-stack development experience?\"",
+      "updatedAt": "2026-12-10T18:01:01.264Z"
+    },
+    {
+      "pattern": "offered.*role.*within.*how",
+      "answerType": "fixed",
+      "defaultAnswer": "20",
+      "notes": "Learned from screening Q: \"If offered the role, within how many days will you be able t\"",
+      "updatedAt": "2026-12-10T18:00:48.227Z"
+    },
+    {
+      "pattern": "how.*many.*production.*database",
       "answerType": "fixed",
       "defaultAnswer": "2",
-      "notes": "Learned from screening Q: \"How many projects from scratch have you built?\"",
-      "updatedAt": "2026-10-31T06:55:33.083Z"
+      "notes": "Learned from screening Q: \"How many production database migrations have you personally \"",
+      "updatedAt": "2026-12-10T18:00:31.983Z"
     },
     {
-      "pattern": "preferred.*job.*location",
+      "pattern": "comfortable.*working.*early-stage.*startup",
       "answerType": "fixed",
-      "defaultAnswer": "Hyderabad",
-      "notes": "Learned from screening Q: \"Your Preferred Job Location\"",
-      "updatedAt": "2026-10-31T06:55:28.070Z"
+      "defaultAnswer": "yes",
+      "notes": "Learned from screening Q: \"Are you comfortable working in an early-stage startup with a\"",
+      "updatedAt": "2026-12-10T18:00:25.016Z"
     },
     {
-      "pattern": "official",
+      "pattern": "serving.*how.*many.*days",
       "answerType": "fixed",
-      "defaultAnswer": "30",
-      "notes": "Learned from screening Q: \"What is your official NP?\"",
-      "updatedAt": "2026-10-31T06:55:21.426Z"
+      "defaultAnswer": "20",
+      "notes": "Learned from screening Q: \"If Serving , How many days left?\"",
+      "updatedAt": "2026-12-10T17:59:47.336Z"
+    },
+    {
+      "pattern": "development.*experience.*expertise.*into",
+      "answerType": "fixed",
+      "defaultAnswer": "Node Js Developer",
+      "notes": "Learned from screening Q: \"What Development experience are you expertise into?\"",
+      "updatedAt": "2026-12-10T16:29:03.231Z"
+    },
+    {
+      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*docker|docker.*(?:years|experience)",
+      "answerType": "fixed",
+      "defaultAnswer": "2",
+      "notes": "Learned from screening Q: \"How many years of experience do you have in Docker?\"",
+      "updatedAt": "2026-12-09T17:50:40.426Z"
+    },
+    {
+      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*react\\s*native|react\\s*native.*(?:years|experience)",
+      "answerType": "fixed",
+      "defaultAnswer": "2",
+      "notes": "2 years of React Native experience"
+    },
+    {
+      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*react|react.*(?:years|experience)",
+      "answerType": "fixed",
+      "defaultAnswer": "2",
+      "notes": "2 years of React / React.js / React Native experience"
+    },
+    {
+      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*(?:typescript|javascript|node\\.?js)|(?:typescript|javascript|node\\.?js).*(?:years|experience)",
+      "answerType": "fixed",
+      "defaultAnswer": "2",
+      "notes": "2 years of TypeScript, JavaScript, and Node.js experience"
+    },
+    {
+      "pattern": "preferred.*job.*location|select.*city.*currently.*residing",
+      "answerType": "fixed",
+      "defaultAnswer": "Bengaluru",
+      "notes": "Current & preferred city: Bengaluru"
     },
     {
       "pattern": "available.*interview.*virtual",
       "answerType": "fixed",
       "defaultAnswer": "Yes",
-      "notes": "Learned from screening Q: \"Are you available for a interview?(virtual)\"",
-      "updatedAt": "2026-10-29T16:31:57.956Z"
-    },
-    {
-      "pattern": "did.*work.*with.*infosys",
-      "answerType": "fixed",
-      "defaultAnswer": "No",
-      "notes": "Learned from screening Q: \"Did You work with Infosys?\"",
-      "updatedAt": "2026-10-29T16:31:47.422Z"
-    },
-    {
-      "pattern": "select.*city.*currently.*residing",
-      "answerType": "fixed",
-      "defaultAnswer": "Hyderabad",
-      "notes": "Learned from screening Q: \"Please select the city you are currently residing or willing\"",
-      "updatedAt": "2026-10-29T16:31:31.287Z"
-    },
-    {
-      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*react|react.*(?:years|experience)",
-      "answerType": "fixed",
-      "defaultAnswer": "3",
-      "notes": "Learned from screening Q: \"How many years of experience do you have in React/Angular?\"",
-      "updatedAt": "2026-10-29T16:31:18.170Z"
-    },
-    {
-      "pattern": "example.*https//www.linkedin.com/in/your-name",
-      "answerType": "fixed",
-      "defaultAnswer": "https//www.linkedin.com/in/saikrishnag150",
-      "notes": "Learned from screening Q: \"Example https//www.linkedin.com/in/your-name\"",
-      "updatedAt": "2026-10-28T14:53:45.500Z"
-    },
-    {
-      "pattern": "joining.*date.*current.*organization",
-      "answerType": "fixed",
-      "defaultAnswer": "28/12/2023",
-      "notes": "Learned from screening Q: \"Joining Date (Current Organization)\"",
-      "updatedAt": "2026-10-27T11:00:32.640Z"
-    },
-    {
-      "pattern": "consent.*foundit.*creating.*profile",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes",
-      "notes": "Learned from screening Q: \"I consent to foundit creating my profile for recruiter visib\"",
-      "updatedAt": "2026-10-27T11:00:19.096Z"
-    },
-    {
-      "pattern": "relevant.*experience",
-      "answerType": "fixed",
-      "defaultAnswer": "3",
-      "notes": "Learned from screening Q: \"Relevant Experience\"",
-      "updatedAt": "2026-10-27T11:00:10.987Z"
-    },
-    {
-      "pattern": "available.*join.*days",
-      "answerType": "fixed",
-      "defaultAnswer": "30",
-      "notes": "Learned from screening Q: \"Available to join is Days\"",
-      "updatedAt": "2026-10-27T11:00:08.484Z"
-    },
-    {
-      "pattern": "how.*did.*hear.*about",
-      "answerType": "fixed",
-      "defaultAnswer": "LinkedIn",
-      "notes": "Learned from screening Q: \"How did you hear about our company\"",
-      "updatedAt": "2026-10-27T11:00:03.249Z"
-    },
-    {
-      "pattern": "(?:years|experience).*(?:with|in|using|on)?\\s*genaiprojects|genaiprojects.*(?:years|experience)",
-      "answerType": "fixed",
-      "defaultAnswer": "3",
-      "notes": "Learned from screening Q: \"How many years of work experience do you have with Gen AI Pr\"",
-      "updatedAt": "2026-10-27T09:45:15.755Z"
-    },
-    {
-      "pattern": "linkedin.*profile.*url",
-      "answerType": "fixed",
-      "defaultAnswer": "www.linkedin.com/in/saikrishnag150",
-      "notes": "Learned from screening Q: \"Please enter your LinkedIn profile URL\"",
-      "updatedAt": "2026-10-27T08:47:38.310Z"
-    },
-    {
-      "pattern": "cctc",
-      "answerType": "fixed",
-      "defaultAnswer": "4.10",
-      "notes": "Learned from screening Q: \"What is your CCTC?\"",
-      "updatedAt": "2026-10-27T08:47:31.042Z"
-    },
-    {
-      "pattern": "mention.*days.*0-15",
-      "answerType": "fixed",
-      "defaultAnswer": "30",
-      "notes": "Learned from screening Q: \"What is your NP? Mention in days 0-15?\"",
-      "updatedAt": "2026-10-27T08:47:25.281Z"
-    },
-    {
-      "pattern": "interview.*(?:in person|face to face|f2f|in-office|office|onsite)|available for interview|in-person interview|face-to-face",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes",
-      "notes": "Candidate is available for virtual and in-person interviews"
-    },
-    {
-      "pattern": "background verification|bgv|background check",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes",
-      "notes": "Consents to standard company background verification"
-    },
-    {
-      "pattern": "currently employed|are you currently working",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes",
-      "notes": "Currently working at Tech Mahindra"
-    },
-    {
-      "pattern": "serving notice period|currently serving",
-      "answerType": "fixed",
-      "defaultAnswer": "No",
-      "notes": "Not currently serving, ready to serve 30 days notice"
-    },
-    {
-      "pattern": "all documents|relieving letter|payslips|form 16",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes",
-      "notes": "All previous employment documents, payslips, and relieving letters available"
-    },
-    {
-      "pattern": "comfortable.*working.*(?:office|hybrid|onsite)|work from office",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes"
-    },
-    {
-      "pattern": "total.*(?:work\\s*)?experience|overall\\s*experience|total\\s*years",
-      "answerType": "fixed",
-      "defaultAnswer": "3",
-      "notes": "Candidate total professional software experience is 3 years"
-    },
-    {
-      "pattern": "current.*(?:ctc|salary|package|compensation)",
-      "answerType": "fixed",
-      "defaultAnswer": "4.10",
-      "notes": "Candidate current compensation is 4.10 LPA"
-    },
-    {
-      "pattern": "expected.*(?:ctc|salary|package|compensation)",
-      "answerType": "fixed",
-      "defaultAnswer": "10",
-      "notes": "Candidate expected compensation is 10 LPA"
-    },
-    {
-      "pattern": "notice\\s*period|how\\s*soon.*join|days\\s*to\\s*join|joining\\s*time",
-      "answerType": "fixed",
-      "defaultAnswer": "30",
-      "notes": "Candidate notice period is 30 days"
-    },
-    {
-      "pattern": "current.*residence.*address",
-      "answerType": "fixed",
-      "defaultAnswer": "Flat 402, High-Tech Residency, Madhapur, Hyderabad, Telangana - 500081",
-      "notes": "Learned from screening Q: \"What is your current residence address?\"",
-      "updatedAt": "2026-10-27T06:07:12.414Z"
-    },
-    {
-      "pattern": "comfortable.*with.*night.*shifts",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes",
-      "notes": "Learned from screening Q: \"Are you comfortable with night shifts for US clients?\"",
-      "updatedAt": "2026-10-27T06:05:49.657Z"
-    },
-    {
-      "pattern": "\\bcity\\b|current city|city of residence|location preference",
-      "answerType": "fixed",
-      "defaultAnswer": "Hyderabad",
-      "notes": "Candidate residence city for typeaheads and form inputs"
-    },
-    {
-      "pattern": "which country|what country|country of residence|current country|citizenship|nationality",
-      "answerType": "fixed",
-      "defaultAnswer": "India",
-      "notes": "Candidate country for dropdowns and inputs"
-    },
-    {
-      "pattern": "\\bstate\\b|province|region",
-      "answerType": "fixed",
-      "defaultAnswer": "Telangana"
-    },
-    {
-      "pattern": "postal code|zip code|pincode|pin code",
-      "answerType": "fixed",
-      "defaultAnswer": "500081"
-    },
-    {
-      "pattern": "\\baddress\\b|street address|address line|home address",
-      "answerType": "fixed",
-      "defaultAnswer": "Hyderabad, Telangana, India - 500081"
-    },
-    {
-      "pattern": "phone country code|country dial code|dialing code",
-      "answerType": "fixed",
-      "defaultAnswer": "India (+91)"
-    },
-    {
-      "pattern": "first name|given name",
-      "answerType": "fixed",
-      "defaultAnswer": "Sai Krishna"
-    },
-    {
-      "pattern": "last name|surname|family name",
-      "answerType": "fixed",
-      "defaultAnswer": "G"
-    },
-    {
-      "pattern": "gender|sex",
-      "answerType": "fixed",
-      "defaultAnswer": "Male"
-    },
-    {
-      "pattern": "university|college|institution|school",
-      "answerType": "fixed",
-      "defaultAnswer": "SRM Institute of Science and Technology"
-    },
-    {
-      "pattern": "graduation year|year of graduation|year of passing",
-      "answerType": "fixed",
-      "defaultAnswer": "2023"
-    },
-    {
-      "pattern": "gpa|cgpa|percentage",
-      "answerType": "fixed",
-      "defaultAnswer": "8.9"
-    },
-    {
-      "pattern": "current company|current employer|present employer",
-      "answerType": "fixed",
-      "defaultAnswer": "Tech Mahindra"
-    },
-    {
-      "pattern": "current designation|current job title|current role",
-      "answerType": "fixed",
-      "defaultAnswer": "Full Stack Developer"
-    },
-    {
-      "pattern": "experience.*pipelines|years.*pipelines",
-      "answerType": "fixed",
-      "defaultAnswer": "2+ years building Docker containers and configuring Jenkins CI/CD pipelines at Tech Mahindra",
-      "notes": "Learned from screening Q: \"What is your hands-on experience with Docker and CI/CD pipel\"",
-      "updatedAt": "2026-10-27T05:17:25.762Z"
-    },
-    {
-      "pattern": "notice period|how soon can you join|days to join",
-      "answerType": "fixed",
-      "defaultAnswer": "30 days (Negotiable)"
-    },
-    {
-      "pattern": "current.*ctc|current.*salary|current.*annual",
-      "answerType": "fixed",
-      "defaultAnswer": "4.10 LPA"
-    },
-    {
-      "pattern": "expected.*ctc|expected.*salary|salary expectation",
-      "answerType": "fixed",
-      "defaultAnswer": "11 LPA"
-    },
-    {
-      "pattern": "how many years.*experience.*java",
-      "answerType": "fixed",
-      "defaultAnswer": "3"
-    },
-    {
-      "pattern": "how many years.*experience.*spring",
-      "answerType": "fixed",
-      "defaultAnswer": "3"
-    },
-    {
-      "pattern": "how many years.*experience.*angular",
-      "answerType": "fixed",
-      "defaultAnswer": "3"
-    },
-    {
-      "pattern": "how many years.*experience.*(typescript|javascript)",
-      "answerType": "fixed",
-      "defaultAnswer": "3"
-    },
-    {
-      "pattern": "how many years.*experience.*(sql|postgres|database)",
-      "answerType": "fixed",
-      "defaultAnswer": "3"
-    },
-    {
-      "pattern": "how many years.*experience.*aws",
-      "answerType": "fixed",
-      "defaultAnswer": "2"
-    },
-    {
-      "pattern": "total.*years.*experience|overall experience",
-      "answerType": "fixed",
-      "defaultAnswer": "3"
-    },
-    {
-      "pattern": "relocate|willing to move|preferred location",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes"
-    },
-    {
-      "pattern": "work remotely|hybrid|on-site",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes"
-    },
-    {
-      "pattern": "shift|rotational|night shift",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes"
-    },
-    {
-      "pattern": "sponsorship|require.*visa|need.*sponsorship",
-      "answerType": "fixed",
-      "defaultAnswer": "No"
-    },
-    {
-      "pattern": "authorized to work|eligible to work|legal.*right.*work|citizen",
-      "answerType": "fixed",
-      "defaultAnswer": "Yes"
-    },
-    {
-      "pattern": "offers in hand|competing offer",
-      "answerType": "fixed",
-      "defaultAnswer": "No"
-    },
-    {
-      "pattern": "highest level of education|degree",
-      "answerType": "fixed",
-      "defaultAnswer": "Bachelor's Degree (B.Tech - 8.9 CGPA)"
+      "notes": "Available for virtual and in-person interviews"
     }
   ],
-  "customCoverLetterIntro": "I am a Full Stack Developer with nearly 3 years of experience building enterprise web applications with Angular, Java, and Spring Boot at Tech Mahindra (GE Aerospace Client). I am passionate about scalable microservices, clean UI architecture, and high-impact software engineering.",
-  "canonicalVersion": "2.0.0",
-  "profileVersion": 1,
-  "lastUpdated": "2026-10-28T16:56:01.037Z",
+  "customCoverLetterIntro": "I am a React Native Mobile Developer with 2 years of experience building production cross-platform iOS and Android applications, offline-first architectures (Realm DB, MMKV), dynamic form engines, and React.js/Node.js full-stack systems.",
+  "canonicalVersion": 2,
+  "profileVersion": "2.0.01",
+  "lastUpdated": "2026-12-09T17:56:08.550Z",
   "verifiedSkillsMap": {
-    "java": {
-      "name": "Java",
-      "years": 3,
+    "react native": {
+      "name": "React Native",
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
-    "spring boot": {
-      "name": "Spring Boot",
-      "years": 3,
+    "react native cli": {
+      "name": "React Native CLI",
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
-    "spring mvc": {
-      "name": "Spring MVC",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "spring security / jwt": {
-      "name": "Spring Security / JWT",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "hibernate / jpa": {
-      "name": "Hibernate / JPA",
-      "years": 3,
+    "expo": {
+      "name": "Expo",
+      "years": 2,
       "proficiency": "Advanced",
       "verified": true
     },
-    "microservices": {
-      "name": "Microservices",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "rest apis": {
-      "name": "REST APIs",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "maven": {
-      "name": "Maven",
-      "years": 3,
-      "proficiency": "Advanced",
-      "verified": true
-    },
-    "angular": {
-      "name": "Angular",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "typescript": {
-      "name": "TypeScript",
-      "years": 3,
+    "react.js": {
+      "name": "React.js",
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
     "javascript": {
       "name": "JavaScript",
-      "years": 3,
+      "years": 2,
+      "proficiency": "Expert",
+      "verified": true
+    },
+    "typescript": {
+      "name": "TypeScript",
+      "years": 2,
+      "proficiency": "Expert",
+      "verified": true
+    },
+    "redux toolkit": {
+      "name": "Redux Toolkit",
+      "years": 2,
+      "proficiency": "Expert",
+      "verified": true
+    },
+    "context api": {
+      "name": "Context API",
+      "years": 2,
+      "proficiency": "Expert",
+      "verified": true
+    },
+    "react navigation": {
+      "name": "React Navigation",
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
     "html5 & css3": {
       "name": "HTML5 & CSS3",
-      "years": 3,
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
-    "ngrx, rxjs, signals": {
-      "name": "NgRx, RxJS, Signals",
-      "years": 3,
+    "material ui": {
+      "name": "Material UI",
+      "years": 2,
       "proficiency": "Advanced",
       "verified": true
     },
-    "sql, postgresql, mysql": {
-      "name": "SQL, PostgreSQL, MySQL",
-      "years": 3,
+    "node.js": {
+      "name": "Node.js",
+      "years": 2,
       "proficiency": "Advanced",
       "verified": true
     },
-    "git / github, postman": {
-      "name": "Git / GitHub, Postman",
-      "years": 3,
+    "express.js": {
+      "name": "Express.js",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "rest apis": {
+      "name": "REST APIs",
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
-    "agile / scrum / jira": {
-      "name": "Agile / Scrum / Jira",
-      "years": 3,
-      "proficiency": "Advanced",
-      "verified": true
-    },
-    "aws (lambda, s3)": {
-      "name": "AWS (Lambda, S3)",
+    "websocket": {
+      "name": "WebSocket",
       "years": 2,
       "proficiency": "Intermediate",
       "verified": true
     },
-    "docker, jenkins, ci/cd": {
-      "name": "Docker, Jenkins, CI/CD",
+    "axios": {
+      "name": "Axios",
       "years": 2,
-      "proficiency": "Intermediate",
+      "proficiency": "Expert",
       "verified": true
     },
-    "supabase": {
-      "name": "Supabase",
+    "jwt authentication": {
+      "name": "JWT Authentication",
       "years": 2,
       "proficiency": "Advanced",
       "verified": true
     },
-    "ai-assisted coding / vibe coding": {
-      "name": "AI-Assisted Coding / Vibe Coding",
-      "years": 3,
+    "mongodb / mongoose": {
+      "name": "MongoDB / Mongoose",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "sql / sqlite": {
+      "name": "SQL / SQLite",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "realm db": {
+      "name": "Realm DB",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "mmkv & asyncstorage": {
+      "name": "MMKV & AsyncStorage",
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
-    "github copilot": {
-      "name": "GitHub Copilot",
-      "years": 3,
+    "ios & android native modules": {
+      "name": "iOS & Android Native Modules",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "reanimated & skia": {
+      "name": "Reanimated & Skia",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "jest & react native testing library": {
+      "name": "Jest & React Native Testing Library",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "google play console & app store connect": {
+      "name": "Google Play Console & App Store Connect",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "ci/cd (bitrise)": {
+      "name": "CI/CD (Bitrise)",
+      "years": 2,
+      "proficiency": "Intermediate",
+      "verified": true
+    },
+    "git, github, jira, postman": {
+      "name": "Git, GitHub, JIRA, Postman",
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
-    "chatgpt": {
-      "name": "ChatGPT",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "claude (anthropic)": {
-      "name": "Claude (Anthropic)",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "google gemini": {
-      "name": "Google Gemini",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "google antigravity": {
-      "name": "Google Antigravity",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "ai agents & autonomous workflows": {
-      "name": "AI Agents & Autonomous Workflows",
-      "years": 3,
-      "proficiency": "Expert",
-      "verified": true
-    },
-    "generative ai & llms": {
-      "name": "Generative AI & LLMs",
-      "years": 3,
+    "generative ai & agentic ai": {
+      "name": "Generative AI & Agentic AI",
+      "years": 2,
       "proficiency": "Expert",
       "verified": true
     },
     "prompt engineering": {
       "name": "Prompt Engineering",
-      "years": 3,
+      "years": 2,
       "proficiency": "Expert",
+      "verified": true
+    },
+    "firebase": {
+      "name": "FireBase",
+      "years": 2,
+      "proficiency": "Intermediate",
+      "verified": true
+    },
+    "mobile development": {
+      "name": "Mobile Development",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "mobile application development": {
+      "name": "Mobile Application Development",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "ios development": {
+      "name": "iOS Development",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "android development": {
+      "name": "Android Development",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "ios": {
+      "name": "iOS",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "android": {
+      "name": "Android",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "mern": {
+      "name": "MERN",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "mern stack": {
+      "name": "MERN Stack",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "mern development": {
+      "name": "MERN Development",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "software architecture": {
+      "name": "Software Architecture",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "architecture": {
+      "name": "Architecture",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "mvvm": {
+      "name": "MVVM",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "system design": {
+      "name": "System Design",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "dsa": {
+      "name": "DSA",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "solid principles": {
+      "name": "SOLID Principles",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "unit testing": {
+      "name": "Unit Testing",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "debugging": {
+      "name": "Debugging",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "performance optimization": {
+      "name": "Performance Optimization",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "deep linking": {
+      "name": "Deep Linking",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "push notifications": {
+      "name": "Push Notifications",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "android studio": {
+      "name": "Android Studio",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "xcode": {
+      "name": "Xcode",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "oauth 2.0": {
+      "name": "OAuth 2.0",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "git": {
+      "name": "Git",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "github": {
+      "name": "GitHub",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "jira": {
+      "name": "JIRA",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "postman": {
+      "name": "Postman",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "figma": {
+      "name": "Figma",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "agile": {
+      "name": "Agile",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "scrum": {
+      "name": "Scrum",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "html": {
+      "name": "HTML",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "css": {
+      "name": "CSS",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "react hooks": {
+      "name": "React Hooks",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "file upload": {
+      "name": "File Upload",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "camera & media integration": {
+      "name": "Camera & Media Integration",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "full stack development": {
+      "name": "Full Stack Development",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "frontend development": {
+      "name": "Frontend Development",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "backend development": {
+      "name": "Backend Development",
+      "years": 2,
+      "proficiency": "Advanced",
+      "verified": true
+    },
+    "web development": {
+      "name": "Web Development",
+      "years": 2,
+      "proficiency": "Advanced",
       "verified": true
     }
   },
@@ -913,9 +1090,9 @@
     "conflicts": [
       {
         "field": "noticePeriodDays",
-        "foundValue": 30,
+        "foundValue": 15,
         "verifiedValue": 90,
-        "message": "Notice period in settings (30 days) differs from official 90 days. Marked as 90 days official, 45 days negotiable."
+        "message": "Notice period in settings (15 days) differs from official 90 days. Marked as 90 days official, 45 days negotiable."
       }
     ]
   }
