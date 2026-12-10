@@ -523,9 +523,9 @@ PERSONAL DETAILS:
 • City: ${personal.city || 'Bengaluru'}
 • State: ${personal.state || 'Karnataka'}
 • Country: ${personal.country || 'India'}
-• Postal Code / PIN: ${personal.postalCode || '506100'}
-• Street Address: ${personal.streetAddress || 'Electronic City, Bengaluru'}
-• Full Address: ${personal.address || 'Electronic City, Bengaluru, Karnataka - 506100'}
+• Postal Code / PIN: ${personal.postalCode || '560100'}
+• Street Address: ${personal.streetAddress || 'Electronic City, Phase 2, Bengaluru'}
+• Full Address: ${personal.address || 'Electronic City, Phase 2, Bengaluru, India - 560100'}
 • Gender: ${personal.gender || 'Male'}
 • LinkedIn: ${personal.linkedInUrl || ''}
 • GitHub: ${personal.githubUrl || ''}

@@ -507,7 +507,7 @@ class ScreeningClassifier {
         break;
 
       case this.INTENTS.DATE_OF_BIRTH:
-        proposedAnswer = personal.dateOfBirth || '28/01/2002';
+        proposedAnswer = personal.dateOfBirth || '11/03/2001';
         sourceField = 'personal.dateOfBirth';
         break;
 

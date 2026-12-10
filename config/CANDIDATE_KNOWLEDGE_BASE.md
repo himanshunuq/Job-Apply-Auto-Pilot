@@ -3,15 +3,16 @@
 **Candidate:** Himanshu Shekhar | **Role:** React Native Mobile Developer (2 Years Experience)  
 **Phone:** +91 8340358451 (10-digit: 8340358451, country code +91)  
 **Email:** himanshushekharjh@gmail.com  
-**Location:** Electronic City, Bengaluru, Karnataka - 506100, India (Open to Pan India & Remote)  
+**Location:** Electronic City, Phase 2, Bengaluru, India - 560100 (Open to Pan India)  
 
 ---
 
 ## 1. PERSONAL & CONTACT DETAILS
 - Full Name: Himanshu Shekhar (First: Himanshu, Last: Shekhar)
+- Date of Birth: 11/03/2001
 - Email: himanshushekharjh@gmail.com
 - Phone: +91 8340358451
-- Current Address: Electronic City, Bengaluru, Karnataka, India (Postal Code: 506100)
+- Current Address: Electronic City, Phase 2, Bengaluru, India (Postal Code: 560100)
 - Nationality: Indian (Authorized to work in India without visa sponsorship)
 - Gender: Male | Marital Status: Single
 

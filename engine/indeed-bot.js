@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const RecruiterEmailsService = require('./recruiter-emails-service');
 
 class IndeedBot {
   constructor(chrome, ai, settings, logger, dataStore) {
@@ -31,10 +30,11 @@ class IndeedBot {
     }
     return [
       'React Native Developer',
-      'Mobile App Developer React Native',
-      'React.js Developer TypeScript',
-      'Frontend Developer React',
-      'Full Stack Developer React Node.js'
+      'Mobile Developer',
+      'Software Engineer',
+      'React.js Developer',
+      'Frontend Developer',
+      'Backend Developer'
     ];
   }
 
@@ -43,7 +43,7 @@ class IndeedBot {
     if (datePosted === 'past_3d') return '3';
     if (datePosted === 'past_week') return '7';
     if (datePosted === 'past_month') return '30';
-    return '7';
+    return '3';
   }
 
   async checkAntiBotGate(page) {
@@ -84,6 +84,20 @@ class IndeedBot {
       const minScore = this.settings.automation?.minMatchScore || 65;
       let totalProcessedCount = 0;
 
+      const processedKeys = new Set();
+      if (this.dataStore && typeof this.dataStore.getApplications === 'function') {
+        for (const app of this.dataStore.getApplications({ limit: 1000 })) {
+          const st = (app.status || '').toLowerCase();
+          if (st === 'applied' || st === 'applied_confirmed' || st === 'already_applied') {
+            if (app.id) processedKeys.add(String(app.id));
+            if (app.url) processedKeys.add(String(app.url));
+            if (app.title && app.company) {
+              processedKeys.add(`${app.title.toLowerCase().trim()}|${app.company.toLowerCase().trim()}`);
+            }
+          }
+        }
+      }
+
       this.logger('info', 'Indeed', `Indeed bot loaded with ${scenarios.length} queries (fromage=${fromage}d).`);
 
       for (let sIdx = 0; sIdx < scenarios.length; sIdx++) {
@@ -94,7 +108,8 @@ class IndeedBot {
           if (this.shouldStop || totalProcessedCount >= maxApps) break;
 
           const startParam = pageNum > 0 ? `&start=${pageNum * 10}` : '';
-          const searchUrl = `https://in.indeed.com/jobs?q=${encodeURIComponent(query)}&l=India&fromage=${fromage}&sort=date${startParam}`;
+          // sc=0kf%3Aattr%28DSQF7%29%3B filters strictly to "Easily apply" (Apply with Indeed) jobs
+          const searchUrl = `https://in.indeed.com/jobs?q=${encodeURIComponent(query)}&l=India&fromage=${fromage}&sc=0kf%3Aattr%28DSQF7%29%3B&sort=date${startParam}`;
 
           this.logger('action', 'Indeed', `[Query ${sIdx + 1}/${scenarios.length} | Page ${pageNum + 1}] Navigating to: ${searchUrl}`);
           await searchPage.bringToFront();
@@ -106,9 +121,13 @@ class IndeedBot {
             return;
           }
 
-          // Scroll slowly like a human so lazy-loaded job cards render
-          await searchPage.evaluate(() => window.scrollBy({ top: 500, behavior: 'smooth' }));
-          await this.randomDelay(800, 1400);
+          // Scroll slowly down the search results page like a human so all cards load
+          await searchPage.evaluate(() => window.scrollBy({ top: 450, behavior: 'smooth' }));
+          await this.randomDelay(900, 1400);
+          await searchPage.evaluate(() => window.scrollBy({ top: 450, behavior: 'smooth' }));
+          await this.randomDelay(700, 1100);
+          await searchPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+          await this.randomDelay(500, 800);
 
           const cards = await searchPage.evaluate(() => {
             const items = Array.from(document.querySelectorAll('div.job_seen_beacon, li.css-1ac2h1w, td.resultContent'));
@@ -144,8 +163,41 @@ class IndeedBot {
           });
 
           if (cards.length === 0) {
-            this.logger('info', 'Indeed', `No job cards found for "${query}" on page ${pageNum + 1}. Moving to next query.`);
-            break;
+            // If 24h/3d filter returned 0 cards on page 1, retry with 7-day window (still Easily apply only)
+            if (pageNum === 0 && (fromage === '1' || fromage === '3')) {
+              const fallbackUrl = `https://in.indeed.com/jobs?q=${encodeURIComponent(query)}&l=India&fromage=7&sc=0kf%3Aattr%28DSQF7%29%3B&sort=date`;
+              this.logger('info', 'Indeed', `No 24h jobs for "${query}". Trying past 7 days: ${fallbackUrl}`);
+              await searchPage.goto(fallbackUrl, { waitUntil: 'domcontentloaded', timeout: 35000 });
+              await this.randomDelay(2500, 3500);
+              const retryCards = await searchPage.evaluate(() => {
+                const items = Array.from(document.querySelectorAll('div.job_seen_beacon, li.css-1ac2h1w, td.resultContent'));
+                const seenJk = new Set();
+                const out = [];
+                for (const el of items) {
+                  const titleLink = el.querySelector('a.jcs-JobTitle, h2.jobTitle a, a[data-jk]');
+                  if (!titleLink) continue;
+                  const jk = titleLink.getAttribute('data-jk') || '';
+                  if (!jk || seenJk.has(jk)) continue;
+                  seenJk.add(jk);
+                  out.push({
+                    jk,
+                    title: (titleLink.innerText || '').trim(),
+                    company: (el.querySelector('[data-testid="company-name"], .companyName')?.innerText || 'Company').trim(),
+                    location: (el.querySelector('[data-testid="text-location"], .companyLocation')?.innerText || 'India').trim(),
+                    easyApply: /easily\s*apply/i.test(el.innerText || ''),
+                    url: `https://in.indeed.com/viewjob?jk=${jk}`
+                  });
+                }
+                return out;
+              });
+              if (retryCards.length > 0) {
+                cards.push(...retryCards);
+              }
+            }
+            if (cards.length === 0) {
+              this.logger('info', 'Indeed', `No job cards found for "${query}" on page ${pageNum + 1}. Moving to next query.`);
+              break;
+            }
           }
 
           this.logger('info', 'Indeed', `Found ${cards.length} jobs on page ${pageNum + 1} for "${query}".`);
@@ -155,13 +207,37 @@ class IndeedBot {
 
             const card = cards[i];
             const jobId = `indeed-${card.jk}`;
+            const comboKey = `${card.title.toLowerCase().trim()}|${card.company.toLowerCase().trim()}`;
 
-            if (this.settings.automation?.skipAlreadyApplied && this.dataStore?.hasApplied(card.url, card.title, card.company, jobId)) {
+            if (this.settings.automation?.skipAlreadyApplied && (processedKeys.has(jobId) || processedKeys.has(card.url) || processedKeys.has(comboKey))) {
               this.logger('info', 'Indeed', `[${i + 1}/${cards.length}] Already processed "${card.title}" at ${card.company}. Skipping.`);
               continue;
             }
+            processedKeys.add(jobId);
+            processedKeys.add(comboKey);
 
-            // Open dedicated viewjob page in detailPage so searchPage stays intact
+            if (!card.easyApply) {
+              this.logger('info', 'Indeed', `[${i + 1}/${cards.length}] Skipping "${card.title}" (not Apply with Indeed / external redirect).`);
+              continue;
+            }
+
+            if (/\b(senior|sr\.?|lead|principal|staff|manager|architect|director|firmware|devops|support|gtm|sales|qa|tester|data\s*analyst|recruiter|hr)\b/i.test(card.title)) {
+              this.logger('info', 'Indeed', `[${i + 1}/${cards.length}] Skipping "${card.title}" (senior/non-matching title).`);
+              continue;
+            }
+
+            // Visually scroll the card into view & click it on searchPage so scrolling is visible
+            await searchPage.bringToFront();
+            await searchPage.evaluate((jk) => {
+              const link = document.querySelector(`a[data-jk="${jk}"], a[href*="jk=${jk}"]`);
+              if (link) {
+                link.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                link.click();
+              }
+            }, card.jk).catch(() => {});
+            await this.randomDelay(900, 1500);
+
+            // Open dedicated viewjob page in detailPage so we always get full description & smartapply link
             if (!detailPage || detailPage.isClosed()) {
               detailPage = await this.chrome.newPage();
               await detailPage.setViewport({ width: 1280, height: 820 });
@@ -231,23 +307,25 @@ class IndeedBot {
               continue;
             }
 
-            if (details.description && this.dataStore?.recruiterEmails) {
-              RecruiterEmailsService.extractEmails(details.description).forEach(email => {
-                this.dataStore.recruiterEmails.addEmail({
-                  email,
+            if (details.description && this.dataStore?.recruiterEmails && typeof this.dataStore.recruiterEmails.extractEmailsFromText === 'function') {
+              try {
+                this.dataStore.recruiterEmails.extractEmailsFromText(details.description, {
                   company: card.company,
                   jobTitle: card.title,
                   jobUrl: card.url,
                   platform: 'Indeed'
                 });
-              });
+              } catch {}
             }
 
             this.logger('action', 'Indeed', `[${i + 1}/${cards.length}] Evaluating "${card.title}" at ${card.company} (${card.location})...`);
-            const evaluation = await this.ai.evaluateJobFit(card.title, card.company, details.description || `${card.title} ${card.company}`, card.location);
-            this.logger('info', 'Indeed', `Match Score: ${evaluation.score}% — ${evaluation.reasoning}`);
+            const evaluation = this.ai.evaluateJobMatch(card.title, details.description || `${card.title} ${card.company}`, card.company);
+            const evalScore = evaluation.matchScore !== undefined ? evaluation.matchScore : (evaluation.score || 0);
+            const evalReasoning = evaluation.reasoning || evaluation.reason || '';
+            const shouldApply = evaluation.shouldApply !== false && evalScore >= minScore;
+            this.logger('info', 'Indeed', `Match Score: ${evalScore}% — ${evalReasoning}`);
 
-            if (!evaluation.shouldApply || evaluation.score < minScore) {
+            if (!shouldApply) {
               onJobProcessed({
                 id: jobId,
                 platform: 'Indeed',
@@ -255,15 +333,15 @@ class IndeedBot {
                 company: card.company,
                 location: card.location,
                 url: card.url,
-                matchScore: evaluation.score,
-                reason: evaluation.reasoning,
+                matchScore: evalScore,
+                reason: evalReasoning,
                 status: 'skipped'
               });
               continue;
             }
 
             if (this.settings.automation?.simulationMode) {
-              this.logger('simulation', 'Simulation', `[Dry-Run] Would apply to "${card.title}" at ${card.company} (${evaluation.score}%).`);
+              this.logger('simulation', 'Simulation', `[Dry-Run] Would apply to "${card.title}" at ${card.company} (${evalScore}%).`);
               onJobProcessed({
                 id: jobId,
                 platform: 'Indeed',
@@ -271,7 +349,7 @@ class IndeedBot {
                 company: card.company,
                 location: card.location,
                 url: card.url,
-                matchScore: evaluation.score,
+                matchScore: evalScore,
                 status: 'simulated'
               });
               totalProcessedCount++;
@@ -284,18 +362,7 @@ class IndeedBot {
             }
 
             if (details.isExternal) {
-              this.logger('info', 'Indeed', `"${card.title}" is an external company-site listing. Added to Manual Queue.`);
-              onJobProcessed({
-                id: jobId,
-                platform: 'Indeed',
-                title: card.title,
-                company: card.company,
-                location: card.location,
-                url: details.primaryBtn.href || card.url,
-                matchScore: evaluation.score,
-                status: 'MANUAL_ACTION_REQUIRED',
-                notes: 'External company site apply on Indeed'
-              });
+              this.logger('info', 'Indeed', `Skipping "${card.title}" — redirects to external site (only Apply with Indeed enabled).`);
               continue;
             }
 
@@ -312,7 +379,7 @@ class IndeedBot {
                 company: card.company,
                 location: card.location,
                 url: card.url,
-                matchScore: evaluation.score,
+                matchScore: evalScore,
                 status: 'applied',
                 notes: 'Applied with Indeed (smartapply)'
               });
@@ -326,7 +393,7 @@ class IndeedBot {
                 company: card.company,
                 location: card.location,
                 url: card.url,
-                matchScore: evaluation.score,
+                matchScore: evalScore,
                 status: applyRes.manual ? 'MANUAL_ACTION_REQUIRED' : 'failed',
                 reason: applyRes.reason
               });
@@ -377,7 +444,17 @@ class IndeedBot {
         );
       });
 
-      if (submitted) return { success: true };
+      if (submitted) {
+        // Click "Return to job search" if visible, then return success
+        await detailPage.evaluate(() => {
+          const ret = Array.from(document.querySelectorAll('a, button')).find(el =>
+            /return\s*to\s*job\s*search/i.test((el.innerText || '').trim())
+          );
+          if (ret) ret.click();
+        }).catch(() => {});
+        await this.randomDelay(1000, 1500);
+        return { success: true };
+      }
 
       // Upload resume if file input is present and resume.pdf exists
       const resumePath = path.resolve(__dirname, '..', 'config', 'resume.pdf');
@@ -389,40 +466,61 @@ class IndeedBot {
         }
       }
 
-      // Fill visible form questions (text, number, textarea, select, radios)
+      // Fill visible form questions (text, number, textarea, select, radios, checkboxes)
       await this.fillIndeedQuestions(detailPage, card);
 
-      // Scroll down so Continue / Submit button is in view
-      await detailPage.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
-      await this.randomDelay(600, 1000);
-
-      // Click Submit or Continue ONLY by explicit label/testid (never blind button[type="submit"])
-      const btnAction = await detailPage.evaluate(() => {
-        const buttons = Array.from(document.querySelectorAll('button, a[role="button"]'))
-          .filter(b => b.offsetParent !== null && !b.disabled);
-
-        const submitBtn = buttons.find(b => {
-          const txt = (b.innerText || '').trim();
-          const tid = (b.getAttribute('data-testid') || '').toLowerCase();
-          return /^submit\s*(your\s*)?application$/i.test(txt) || tid.includes('submit-application');
-        });
-        if (submitBtn) {
-          submitBtn.click();
-          return 'submitted';
+      // If on Resume step and a radio option exists without selection, select the first resume option
+      await detailPage.evaluate(() => {
+        const resumeCard = document.querySelector('input[type="radio"][name*="resume" i], [data-testid*="resume" i] input[type="radio"]');
+        if (resumeCard && !resumeCard.checked) {
+          resumeCard.click();
         }
+      }).catch(() => {});
 
-        const nextBtn = buttons.find(b => {
-          const txt = (b.innerText || '').trim();
-          const tid = (b.getAttribute('data-testid') || '').toLowerCase();
-          return /^(continue|next|review\s*your\s*application)$/i.test(txt) || tid.includes('continue-button');
-        });
-        if (nextBtn) {
-          nextBtn.click();
-          return 'continued';
-        }
-
-        return 'none';
+      // Scroll smoothly down to the bottom so "Submit your application" / "Continue" renders & is visible
+      await detailPage.evaluate(() => {
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        document.documentElement.scrollTop = document.documentElement.scrollHeight;
       });
+      await this.randomDelay(1000, 1600);
+
+      // Wait briefly for Submit / Continue button if review-module is still rendering
+      let btnAction = 'none';
+      for (let attempt = 0; attempt < 4; attempt++) {
+        btnAction = await detailPage.evaluate(() => {
+          const buttons = Array.from(document.querySelectorAll('button, a[role="button"]'))
+            .filter(b => !b.disabled && b.getBoundingClientRect().height > 0);
+
+          const submitBtn = buttons.find(b => {
+            const txt = (b.innerText || '').replace(/\s+/g, ' ').trim();
+            const tid = (b.getAttribute('data-testid') || '').toLowerCase();
+            return /^submit\s*(your\s*)?application$/i.test(txt) || tid.includes('submit-application');
+          });
+          if (submitBtn) {
+            submitBtn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            submitBtn.click();
+            return 'submitted';
+          }
+
+          const nextBtn = buttons.find(b => {
+            const txt = (b.innerText || '').replace(/\s+/g, ' ').trim();
+            const tid = (b.getAttribute('data-testid') || '').toLowerCase();
+            return /^(continue|continue\s*applying|save\s*and\s*continue|next|review\s*your\s*application)$/i.test(txt) ||
+                   tid.includes('continue-button') ||
+                   tid.includes('ia-continue-button');
+          });
+          if (nextBtn) {
+            nextBtn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            nextBtn.click();
+            return 'continued';
+          }
+
+          return 'none';
+        });
+        if (btnAction !== 'none') break;
+        await detailPage.evaluate(() => window.scrollBy({ top: 400, behavior: 'smooth' }));
+        await this.randomDelay(900, 1300);
+      }
 
       if (btnAction === 'none') {
         return { success: false, manual: true, reason: 'No Continue/Submit button found on Indeed Apply step' };
@@ -480,32 +578,67 @@ class IndeedBot {
     });
 
     for (const q of questions) {
-      const ansObj = await this.ai.answerFormQuestion(q.label, q.options, q.type, {
+      let answer = await this.ai.answerScreeningQuestionAI(q.label, q.options, q.type, {
         jobTitle: card.title,
-        company: card.company
+        company: card.company,
+        platform: 'Indeed'
       });
-      const answer = ansObj?.answer;
+
+      // Deterministic CV fallbacks if AI is throttled or returns empty
+      const l = q.label.toLowerCase();
+      if (!answer) {
+        if (/available\s*from|start\s*date|joining\s*date/i.test(l)) {
+          const d = new Date(Date.now() + 15 * 86400000);
+          answer = q.type === 'date' ? d.toISOString().slice(0, 10) : '15 days';
+        } else if (/date\s*of\s*birth|dob/i.test(l)) {
+          answer = q.type === 'date' ? '2001-03-11' : '11/03/2001';
+        } else if (/postal|zip|pin/i.test(l)) {
+          answer = '560100';
+        } else if (/address|street/i.test(l)) {
+          answer = 'Electronic City, Phase 2, Bengaluru, India';
+        } else if (/city/i.test(l)) {
+          answer = 'Bengaluru';
+        } else if (/expected.*(?:salary|ctc|compensation|pay)/i.test(l)) {
+          answer = q.type === 'number' ? '1000000' : '10 LPA';
+        } else if (/current.*(?:salary|ctc|compensation|pay)/i.test(l)) {
+          answer = q.type === 'number' ? '435000' : '4.35 LPA';
+        } else if (/notice/i.test(l)) {
+          answer = q.type === 'number' ? '15' : '15 days';
+        } else if (/years|experience/i.test(l)) {
+          answer = '2';
+        }
+      }
       if (!answer) continue;
 
-      await page.evaluate((idx, val, tag) => {
-        const el = document.querySelector(`[data-indeed-q-id="${idx}"]`);
-        if (!el) return;
-        if (tag === 'select') {
+      if (q.tag === 'select') {
+        await page.evaluate((idx, val) => {
+          const el = document.querySelector(`[data-indeed-q-id="${idx}"]`);
+          if (!el) return;
           const opt = Array.from(el.options).find(o => o.text.trim().toLowerCase() === String(val).toLowerCase()) ||
                       Array.from(el.options).find(o => o.text.trim().toLowerCase().includes(String(val).toLowerCase()));
           if (opt) {
             el.value = opt.value;
             el.dispatchEvent(new Event('change', { bubbles: true }));
           }
-        } else {
-          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set ||
-                         Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
-          if (setter && el instanceof HTMLInputElement) setter.call(el, String(val));
-          else el.value = String(val);
-          el.dispatchEvent(new Event('input', { bubbles: true }));
-          el.dispatchEvent(new Event('change', { bubbles: true }));
+        }, q.idx, answer);
+      } else {
+        // Use real focus + keyboard typing so React controlled inputs on smartapply.indeed.com always register
+        const handle = await page.$(`[data-indeed-q-id="${q.idx}"]`);
+        if (handle) {
+          await handle.evaluate(el => el.scrollIntoView({ block: 'center' })).catch(() => {});
+          await handle.click({ clickCount: 3 }).catch(() => {});
+          await handle.type(String(answer), { delay: 15 }).catch(async () => {
+            await page.evaluate((idx, val) => {
+              const el = document.querySelector(`[data-indeed-q-id="${idx}"]`);
+              if (!el) return;
+              el.value = String(val);
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+              el.dispatchEvent(new Event('change', { bubbles: true }));
+            }, q.idx, answer);
+          });
+          await page.evaluate(el => el.blur(), handle).catch(() => {});
         }
-      }, q.idx, answer, q.tag);
+      }
     }
 
     // 2. Handle radio fieldsets
@@ -530,11 +663,11 @@ class IndeedBot {
 
     for (const rg of radioGroups) {
       if (!rg.label || rg.options.length === 0) continue;
-      const ansObj = await this.ai.answerFormQuestion(rg.label, rg.options, 'radio', {
+      const answer = await this.ai.answerScreeningQuestionAI(rg.label, rg.options, 'radio', {
         jobTitle: card.title,
-        company: card.company
+        company: card.company,
+        platform: 'Indeed'
       });
-      const answer = ansObj?.answer;
       if (!answer) continue;
 
       await page.evaluate((idx, val) => {
@@ -548,6 +681,32 @@ class IndeedBot {
         });
         if (target) target.click();
       }, rg.idx, answer);
+    }
+
+    // 3. Handle checkboxes (consent / agreement / skill confirmations)
+    const checkboxes = await page.evaluate(() => {
+      const list = [];
+      const cbs = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+      for (const cb of cbs) {
+        if (cb.offsetParent === null || cb.checked) continue;
+        const lbl = cb.closest('label') || (cb.id ? document.querySelector(`label[for="${CSS.escape(cb.id)}"]`) : null);
+        const text = (lbl ? lbl.innerText : cb.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+        cb.setAttribute('data-indeed-cb-id', String(list.length));
+        list.push({ idx: list.length, text });
+      }
+      return list;
+    });
+
+    for (const cb of checkboxes) {
+      if (!cb.text) continue;
+      // Check required consent/terms or skills matching candidate CV
+      const shouldCheck = /agree|consent|confirm|acknowledge|terms|react|typescript|javascript|node|mobile|ios|android|bengaluru|relocate/i.test(cb.text);
+      if (shouldCheck) {
+        await page.evaluate((idx) => {
+          const el = document.querySelector(`[data-indeed-cb-id="${idx}"]`);
+          if (el && !el.checked) el.click();
+        }, cb.idx);
+      }
     }
   }
 }

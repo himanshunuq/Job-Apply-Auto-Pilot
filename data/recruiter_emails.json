@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalEmails": 54,
-    "newCount": 29,
+    "totalEmails": 57,
+    "newCount": 32,
     "contactedCount": 25,
     "repliedCount": 0,
     "archivedCount": 0,
@@ -10,11 +10,68 @@
       "Naukri": 18,
       "Foundit": 0,
       "Career Website": 32,
-      "Other": 0
+      "Other": 3
     },
-    "lastUpdated": "2026-12-10T17:38:39.567Z"
+    "lastUpdated": "2026-12-10T19:03:55.629Z"
   },
   "emails": [
+    {
+      "id": "recruiter-1796929435629-vgvnm",
+      "email": "hemanth.prabhu@athenatec.com",
+      "recruiterName": "Hiring Team",
+      "company": "Athena Technology Solutions Pvt Ltd",
+      "jobTitle": "Opcenter Developer",
+      "jobTitles": [
+        "Opcenter Developer"
+      ],
+      "jobUrl": "https://in.indeed.com/viewjob?jk=889d8cbec626145c",
+      "platform": "Indeed",
+      "context": "...center MES: - Interested candidates, share your resumes to hemanth.prabhu@athenatec.com Position Description: Skills required are Experience in ....",
+      "status": "new",
+      "notes": "",
+      "subjectTemplate": "Application for Opcenter Developer - Sai Krishna G (3 Yrs Exp | Full Stack Angular & Spring Boot)",
+      "bodyTemplate": "Hi Hiring Team,\n\nI hope this email finds you well.\n\nI came across the Opcenter Developer opening at Athena Technology Solutions Pvt Ltd and wanted to reach out directly to express my strong interest.\n\nHere is a quick summary of my profile:\n• Experience: 3 Years as Full Stack Developer at Tech Mahindra (GE Aerospace Client).\n• Core Tech Stack: Angular 17/18, TypeScript, Java, Spring Boot, Microservices, RESTful APIs, PostgreSQL, AWS Lambda, Docker.\n• Current Location: Hyderabad (Open to Bengaluru, Pune, Remote & Relocation).\n• Notice Period: 30 Days (Currently serving notice period - fast joiner).\n• Portfolio & Projects: https://gsaikrishna-portfolio.netlify.app/\n• LinkedIn: https://www.linkedin.com/in/saikrishnag150\n• GitHub: https://github.com/saikrish150\n\nI have attached my updated resume for your reference. I would love the opportunity to discuss how my hands-on background in enterprise Angular and Spring Boot can add immediate value to Athena Technology Solutions Pvt Ltd.\n\nLooking forward to hearing from you!\n\nBest regards,\nSai Krishna G\nPhone: +91 8688373517\nEmail: gsaikrishna150@gmail.com",
+      "foundAt": "2026-12-10T19:03:55.629Z",
+      "lastSeenAt": "2026-12-10T19:03:55.629Z"
+    },
+    {
+      "id": "recruiter-1796929414185-0y27p",
+      "email": "headofficedispur@gmail.com",
+      "recruiterName": "Hiring Team",
+      "company": "Shrimanta Shankar Academy Society",
+      "jobTitle": "Shrimanta Shankar Academy Society Invites Applications for the Post of Software Developer",
+      "jobTitles": [
+        "Shrimanta Shankar Academy Society Invites Applications for the Post of Software Developer"
+      ],
+      "jobUrl": "https://in.indeed.com/viewjob?jk=672c1bee553c792e",
+      "platform": "Indeed",
+      "context": "...How to apply : Candidates may send their CV via email at headofficedispur@gmail.com Last date for submission of applications is 30th June 2026...",
+      "status": "new",
+      "notes": "",
+      "subjectTemplate": "Application for Shrimanta Shankar Academy Society Invites Applications for the Post of Software Developer - Sai Krishna G (3 Yrs Exp | Full Stack Angular & Spring Boot)",
+      "bodyTemplate": "Hi Hiring Team,\n\nI hope this email finds you well.\n\nI came across the Shrimanta Shankar Academy Society Invites Applications for the Post of Software Developer opening at Shrimanta Shankar Academy Society and wanted to reach out directly to express my strong interest.\n\nHere is a quick summary of my profile:\n• Experience: 3 Years as Full Stack Developer at Tech Mahindra (GE Aerospace Client).\n• Core Tech Stack: Angular 17/18, TypeScript, Java, Spring Boot, Microservices, RESTful APIs, PostgreSQL, AWS Lambda, Docker.\n• Current Location: Hyderabad (Open to Bengaluru, Pune, Remote & Relocation).\n• Notice Period: 30 Days (Currently serving notice period - fast joiner).\n• Portfolio & Projects: https://gsaikrishna-portfolio.netlify.app/\n• LinkedIn: https://www.linkedin.com/in/saikrishnag150\n• GitHub: https://github.com/saikrish150\n\nI have attached my updated resume for your reference. I would love the opportunity to discuss how my hands-on background in enterprise Angular and Spring Boot can add immediate value to Shrimanta Shankar Academy Society.\n\nLooking forward to hearing from you!\n\nBest regards,\nSai Krishna G\nPhone: +91 8688373517\nEmail: gsaikrishna150@gmail.com",
+      "foundAt": "2026-12-10T19:03:34.185Z",
+      "lastSeenAt": "2026-12-10T19:03:34.185Z"
+    },
+    {
+      "id": "recruiter-1796929025459-gqy7j",
+      "email": "career@eschbach.com",
+      "recruiterName": "Aron",
+      "company": "eschbach GmbH",
+      "jobTitle": "Freelance Cloud Engineer - Azure & Kubernetes [Seqonis] (all genders)",
+      "jobTitles": [
+        "Freelance Cloud Engineer - Azure & Kubernetes [Seqonis] (all genders)"
+      ],
+      "jobUrl": "https://in.indeed.com/viewjob?jk=d0ccfc6ad34d2b09",
+      "platform": "Indeed",
+      "context": "...any questions? Feel free to contact Aron Sütterlin (Email: career@eschbach.com)! About us We, eschbach GmbH with headquaters in Bad Säck...",
+      "status": "new",
+      "notes": "",
+      "subjectTemplate": "Application for Freelance Cloud Engineer - Azure & Kubernetes [Seqonis] (all genders) - Sai Krishna G (3 Yrs Exp | Full Stack Angular & Spring Boot)",
+      "bodyTemplate": "Hi Aron,\n\nI hope this email finds you well.\n\nI came across the Freelance Cloud Engineer - Azure & Kubernetes [Seqonis] (all genders) opening at eschbach GmbH and wanted to reach out directly to express my strong interest.\n\nHere is a quick summary of my profile:\n• Experience: 3 Years as Full Stack Developer at Tech Mahindra (GE Aerospace Client).\n• Core Tech Stack: Angular 17/18, TypeScript, Java, Spring Boot, Microservices, RESTful APIs, PostgreSQL, AWS Lambda, Docker.\n• Current Location: Hyderabad (Open to Bengaluru, Pune, Remote & Relocation).\n• Notice Period: 30 Days (Currently serving notice period - fast joiner).\n• Portfolio & Projects: https://gsaikrishna-portfolio.netlify.app/\n• LinkedIn: https://www.linkedin.com/in/saikrishnag150\n• GitHub: https://github.com/saikrish150\n\nI have attached my updated resume for your reference. I would love the opportunity to discuss how my hands-on background in enterprise Angular and Spring Boot can add immediate value to eschbach GmbH.\n\nLooking forward to hearing from you!\n\nBest regards,\nSai Krishna G\nPhone: +91 8688373517\nEmail: gsaikrishna150@gmail.com",
+      "foundAt": "2026-12-10T18:57:05.459Z",
+      "lastSeenAt": "2026-12-10T18:57:05.459Z"
+    },
     {
       "id": "recruiter-1796924319567-u8de6",
       "email": "juhi.waghe@t7e.in",
@@ -60,7 +117,8 @@
       "company": "CloudMinds",
       "jobTitle": "Full Stack Java & Angular Developer",
       "jobTitles": [
-        "Full Stack Java & Angular Developer"
+        "Full Stack Java & Angular Developer",
+        "Frontend Developer"
       ],
       "jobUrl": "https://www.linkedin.com/feed/update/urn:li:activity:sim-103",
       "platform": "LinkedIn",
@@ -70,7 +128,7 @@
       "subjectTemplate": "Application for Full Stack Java & Angular Developer - Sai Krishna G (3 Yrs Exp | Full Stack Angular & Spring Boot)",
       "bodyTemplate": "Hi Rohan Sharma,\n\nI hope this email finds you well.\n\nI came across the Full Stack Java & Angular Developer opening at CloudMinds and wanted to reach out directly to express my strong interest.\n\nHere is a quick summary of my profile:\n• Experience: 3 Years as Full Stack Developer at Tech Mahindra (GE Aerospace Client).\n• Core Tech Stack: Angular 17/18, TypeScript, Java, Spring Boot, Microservices, RESTful APIs, PostgreSQL, AWS Lambda, Docker.\n• Current Location: Hyderabad (Open to Bengaluru, Pune, Remote & Relocation).\n• Notice Period: 30 Days (Currently serving notice period - fast joiner).\n• Portfolio & Projects: https://gsaikrishna-portfolio.netlify.app/\n• LinkedIn: https://www.linkedin.com/in/saikrishnag150\n• GitHub: https://github.com/saikrish150\n\nI have attached my updated resume for your reference. I would love the opportunity to discuss how my hands-on background in enterprise Angular and Spring Boot can add immediate value to CloudMinds.\n\nLooking forward to hearing from you!\n\nBest regards,\nSai Krishna G\nPhone: +91 8688373517\nEmail: gsaikrishna150@gmail.com",
       "foundAt": "2026-12-10T16:40:41.645Z",
-      "lastSeenAt": "2026-12-10T16:40:41.645Z"
+      "lastSeenAt": "2026-12-10T18:28:07.136Z"
     },
     {
       "id": "recruiter-1796920841643-vmdj4",
@@ -79,7 +137,8 @@
       "company": "InnovateX Solutions",
       "jobTitle": "Java Spring Boot Developer",
       "jobTitles": [
-        "Java Spring Boot Developer"
+        "Java Spring Boot Developer",
+        "Backend Developer"
       ],
       "jobUrl": "https://www.linkedin.com/feed/update/urn:li:activity:sim-102",
       "platform": "LinkedIn",
@@ -89,7 +148,7 @@
       "subjectTemplate": "Application for Java Spring Boot Developer - Sai Krishna G (3 Yrs Exp | Full Stack Angular & Spring Boot)",
       "bodyTemplate": "Hi Vikram Sethi,\n\nI hope this email finds you well.\n\nI came across the Java Spring Boot Developer opening at InnovateX Solutions and wanted to reach out directly to express my strong interest.\n\nHere is a quick summary of my profile:\n• Experience: 3 Years as Full Stack Developer at Tech Mahindra (GE Aerospace Client).\n• Core Tech Stack: Angular 17/18, TypeScript, Java, Spring Boot, Microservices, RESTful APIs, PostgreSQL, AWS Lambda, Docker.\n• Current Location: Hyderabad (Open to Bengaluru, Pune, Remote & Relocation).\n• Notice Period: 30 Days (Currently serving notice period - fast joiner).\n• Portfolio & Projects: https://gsaikrishna-portfolio.netlify.app/\n• LinkedIn: https://www.linkedin.com/in/saikrishnag150\n• GitHub: https://github.com/saikrish150\n\nI have attached my updated resume for your reference. I would love the opportunity to discuss how my hands-on background in enterprise Angular and Spring Boot can add immediate value to InnovateX Solutions.\n\nLooking forward to hearing from you!\n\nBest regards,\nSai Krishna G\nPhone: +91 8688373517\nEmail: gsaikrishna150@gmail.com",
       "foundAt": "2026-12-10T16:40:41.643Z",
-      "lastSeenAt": "2026-12-10T16:40:41.643Z"
+      "lastSeenAt": "2026-12-10T18:28:07.135Z"
     },
     {
       "id": "recruiter-1796920841640-3jiog",
@@ -98,7 +157,8 @@
       "company": "PhonePe",
       "jobTitle": "Full Stack Java & Angular Developer",
       "jobTitles": [
-        "Full Stack Java & Angular Developer"
+        "Full Stack Java & Angular Developer",
+        "Full Stack Developer"
       ],
       "jobUrl": "https://www.linkedin.com/feed/update/urn:li:activity:sim-101",
       "platform": "LinkedIn",
@@ -108,7 +168,7 @@
       "subjectTemplate": "Application for Full Stack Java & Angular Developer - Sai Krishna G (3 Yrs Exp | Full Stack Angular & Spring Boot)",
       "bodyTemplate": "Hi Sneha Patel,\n\nI hope this email finds you well.\n\nI came across the Full Stack Java & Angular Developer opening at PhonePe and wanted to reach out directly to express my strong interest.\n\nHere is a quick summary of my profile:\n• Experience: 3 Years as Full Stack Developer at Tech Mahindra (GE Aerospace Client).\n• Core Tech Stack: Angular 17/18, TypeScript, Java, Spring Boot, Microservices, RESTful APIs, PostgreSQL, AWS Lambda, Docker.\n• Current Location: Hyderabad (Open to Bengaluru, Pune, Remote & Relocation).\n• Notice Period: 30 Days (Currently serving notice period - fast joiner).\n• Portfolio & Projects: https://gsaikrishna-portfolio.netlify.app/\n• LinkedIn: https://www.linkedin.com/in/saikrishnag150\n• GitHub: https://github.com/saikrish150\n\nI have attached my updated resume for your reference. I would love the opportunity to discuss how my hands-on background in enterprise Angular and Spring Boot can add immediate value to PhonePe.\n\nLooking forward to hearing from you!\n\nBest regards,\nSai Krishna G\nPhone: +91 8688373517\nEmail: gsaikrishna150@gmail.com",
       "foundAt": "2026-12-10T16:40:41.640Z",
-      "lastSeenAt": "2026-12-10T16:40:41.640Z"
+      "lastSeenAt": "2026-12-10T18:28:07.134Z"
     },
     {
       "id": "recruiter-1796841272981-5c375",
