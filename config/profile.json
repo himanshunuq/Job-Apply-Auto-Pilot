@@ -23,7 +23,6 @@
     "postalCode": "560100",
     "streetAddress": "Electronic City, Phase 2, Bengaluru",
     "address": "Electronic City, Phase 2, Bengaluru, India - 560100",
-    "dateOfBirth": "",
     "fatherName": "",
     "permanentAddress": ""
   },
@@ -520,6 +519,20 @@
     "Networking Basics (CISCO)"
   ],
   "screeningQA": [
+    {
+      "pattern": "may.*use.*review.*resumes",
+      "answerType": "fixed",
+      "defaultAnswer": "Yes",
+      "notes": "Learned from screening Q: \"We may use AI to review resumes; AI does not make hiring dec\"",
+      "updatedAt": "2026-12-10T19:39:45.686Z"
+    },
+    {
+      "pattern": "briefly.*describe.*focus.*current",
+      "answerType": "fixed",
+      "defaultAnswer": "I am working as a mobile developer with react native technology and I built the cross platform applications using",
+      "notes": "Learned from screening Q: \"Briefly describe the focus of your current or last organizat\"",
+      "updatedAt": "2026-12-10T19:39:28.292Z"
+    },
     {
       "pattern": "level.*proficiency.*hindi",
       "answerType": "fixed",

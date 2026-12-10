@@ -278,6 +278,16 @@
         Missing Fields (<span id="unfilled-badge-count">0</span>)
       </button>
 
+      <button class="tab-btn" id="tab-btn-voice-qa" role="tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+        Voice Q&A Trainer
+      </button>
+
       <button class="tab-btn" id="tab-btn-profile" role="tab">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -1062,6 +1072,57 @@
           <!-- Live Missing Fields Container -->
           <div class="unfilled-items-container" id="unfilled-items-container">
             <!-- Dynamically populated or empty state -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4B. VOICE Q&A TRAINER TAB -->
+      <section class="tab-pane" id="pane-voice-qa">
+        <div class="glass-card" style="padding: 24px;">
+          <div class="section-title-bar" style="margin-bottom: 18px;">
+            <div>
+              <h3>🎙️ Live Voice Q&amp;A Memory Trainer</h3>
+              <p class="subtitle">Agent reads each missing question aloud — speak your answer into the mic and it saves permanently to AI memory.</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" id="voice-qa-auto-listen" checked />
+                Auto-listen after speaking
+              </label>
+              <button class="btn btn-primary" id="btn-voice-qa-start">▶ Start Voice Session</button>
+              <button class="btn btn-secondary" id="btn-voice-qa-stop" disabled>⏹ Stop</button>
+            </div>
+          </div>
+
+          <div id="voice-qa-status" style="margin-bottom:14px;padding:10px 14px;border-radius:10px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.3);font-size:13px;">
+            Ready. Click <strong>Start Voice Session</strong> to begin asking missing questions aloud.
+          </div>
+
+          <div class="glass-card" style="padding:20px;background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.08);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span id="voice-qa-counter" style="font-size:12px;color:#94a3b8;font-weight:600;">Question 0 / 0</span>
+              <span id="voice-qa-meta" style="font-size:12px;color:#60a5fa;"></span>
+            </div>
+
+            <div id="voice-qa-question" style="font-size:18px;font-weight:600;line-height:1.45;margin-bottom:14px;color:#f8fafc;">
+              Click "Start Voice Session" or "Next Question" to load a pending question.
+            </div>
+
+            <div id="voice-qa-options" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"></div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <button class="btn btn-secondary" id="btn-voice-qa-repeat">🔊 Speak Again</button>
+              <button class="btn btn-primary" id="btn-voice-qa-mic">🎤 Speak Answer</button>
+              <button class="btn btn-secondary" id="btn-voice-qa-skip">⏭ Skip</button>
+            </div>
+
+            <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">Your Answer (spoken or edited):</label>
+            <textarea id="voice-qa-answer" rows="3" placeholder="Speak into your mic or type your answer here..." style="width:100%;padding:12px;border-radius:10px;background:rgba(2,6,23,0.75);color:#f8fafc;border:1px solid rgba(255,255,255,0.14);font-size:14px;margin-bottom:12px;"></textarea>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-success" id="btn-voice-qa-save" style="background:#10b981;color:#052e16;font-weight:700;">💾 Save to Memory &amp; Next</button>
+              <button class="btn btn-secondary" id="btn-voice-qa-dismiss">🗑 Dismiss Question</button>
+            </div>
           </div>
         </div>
       </section>

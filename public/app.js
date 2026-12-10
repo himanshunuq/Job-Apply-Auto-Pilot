@@ -320,10 +320,14 @@ class AutoApplyApp {
         if (btn.id === 'tab-btn-credentials') {
           this.loadCredentials();
         }
+        if (btn.id === 'tab-btn-voice-qa') {
+          this.loadVoiceQaQueue();
+        }
       });
     });
 
     // ATS Credentials Events
+    this.initVoiceQaControls();
     if (this.btnTogglePwdVisibility) {
       this.btnTogglePwdVisibility.addEventListener('click', () => {
         if (!this.credGlobalPassword) return;
@@ -3619,6 +3623,245 @@ class AutoApplyApp {
     } finally {
       this.btnSaveCredentials.disabled = false;
       this.btnSaveCredentials.textContent = '💾 Save Credentials';
+    }
+  }
+
+  initVoiceQaControls() {
+    this.voiceQaQueue = [];
+    this.voiceQaIndex = 0;
+    this.voiceQaActive = false;
+    this.voiceRecognition = null;
+
+    const btnStart = document.getElementById('btn-voice-qa-start');
+    const btnStop = document.getElementById('btn-voice-qa-stop');
+    const btnRepeat = document.getElementById('btn-voice-qa-repeat');
+    const btnMic = document.getElementById('btn-voice-qa-mic');
+    const btnSkip = document.getElementById('btn-voice-qa-skip');
+    const btnSave = document.getElementById('btn-voice-qa-save');
+    const btnDismiss = document.getElementById('btn-voice-qa-dismiss');
+
+    if (!btnStart) return;
+
+    btnStart.addEventListener('click', () => this.startVoiceQaSession());
+    btnStop.addEventListener('click', () => this.stopVoiceQaSession());
+    btnRepeat.addEventListener('click', () => this.speakCurrentVoiceQuestion(false));
+    btnMic.addEventListener('click', () => this.startVoiceMic());
+    btnSkip.addEventListener('click', () => this.nextVoiceQuestion(true));
+    btnSave.addEventListener('click', () => this.saveVoiceQaAnswer());
+    btnDismiss.addEventListener('click', () => this.dismissVoiceQaQuestion());
+  }
+
+  async loadVoiceQaQueue() {
+    try {
+      const res = await fetch('/api/unfilled-questions').then(r => r.json());
+      const list = (res.unfilledQuestions || []).filter(q => q.status !== 'resolved' && !q.resolved);
+      this.voiceQaQueue = list;
+      if (this.voiceQaIndex >= this.voiceQaQueue.length) this.voiceQaIndex = 0;
+      this.renderVoiceQaCard();
+    } catch (e) {
+      this.setVoiceQaStatus('Failed to load missing questions: ' + e.message);
+    }
+  }
+
+  setVoiceQaStatus(msg) {
+    const el = document.getElementById('voice-qa-status');
+    if (el) el.innerHTML = msg;
+  }
+
+  renderVoiceQaCard() {
+    const counter = document.getElementById('voice-qa-counter');
+    const meta = document.getElementById('voice-qa-meta');
+    const qEl = document.getElementById('voice-qa-question');
+    const optsEl = document.getElementById('voice-qa-options');
+    const ansEl = document.getElementById('voice-qa-answer');
+
+    if (!this.voiceQaQueue.length) {
+      if (counter) counter.textContent = 'Question 0 / 0';
+      if (meta) meta.textContent = '';
+      if (qEl) qEl.textContent = 'All missing questions are resolved and saved in AI memory!';
+      if (optsEl) optsEl.innerHTML = '';
+      if (ansEl) ansEl.value = '';
+      return;
+    }
+
+    const item = this.voiceQaQueue[this.voiceQaIndex];
+    if (counter) counter.textContent = `Question ${this.voiceQaIndex + 1} / ${this.voiceQaQueue.length}`;
+    if (meta) meta.textContent = `${item.platform || 'Portal'} • ${item.jobTitle || ''}`;
+    if (qEl) qEl.textContent = item.question || item.label || '';
+    if (ansEl) ansEl.value = '';
+
+    if (optsEl) {
+      optsEl.innerHTML = '';
+      const opts = Array.isArray(item.options) ? item.options.slice(0, 12) : [];
+      for (const opt of opts) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'btn btn-secondary';
+        chip.style.fontSize = '12px';
+        chip.style.padding = '6px 10px';
+        chip.textContent = opt;
+        chip.addEventListener('click', () => {
+          if (ansEl) ansEl.value = opt;
+        });
+        optsEl.appendChild(chip);
+      }
+    }
+  }
+
+  async startVoiceQaSession() {
+    await this.loadVoiceQaQueue();
+    if (!this.voiceQaQueue.length) {
+      this.speakText('All missing questions are already answered and saved in memory.');
+      return;
+    }
+    this.voiceQaActive = true;
+    document.getElementById('btn-voice-qa-start').disabled = true;
+    document.getElementById('btn-voice-qa-stop').disabled = false;
+    this.speakCurrentVoiceQuestion(true);
+  }
+
+  stopVoiceQaSession() {
+    this.voiceQaActive = false;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (this.voiceRecognition) {
+      try { this.voiceRecognition.stop(); } catch {}
+    }
+    document.getElementById('btn-voice-qa-start').disabled = false;
+    document.getElementById('btn-voice-qa-stop').disabled = true;
+    this.setVoiceQaStatus('Voice session stopped.');
+  }
+
+  speakText(text, onEnd) {
+    if (!('speechSynthesis' in window)) {
+      if (onEnd) onEnd();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-IN';
+    utter.rate = 1.0;
+    utter.onend = () => { if (onEnd) onEnd(); };
+    utter.onerror = () => { if (onEnd) onEnd(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  speakCurrentVoiceQuestion(autoListenIfEnabled = true) {
+    const item = this.voiceQaQueue[this.voiceQaIndex];
+    if (!item) return;
+    const qText = item.question || item.label || '';
+    const opts = Array.isArray(item.options) && item.options.length > 0 && item.options.length <= 6
+      ? ` Options are: ${item.options.join(', ')}.`
+      : '';
+    const spoken = `Question ${this.voiceQaIndex + 1}: ${qText}.${opts} What should I answer?`;
+    this.setVoiceQaStatus('🔊 Speaking question...');
+    this.speakText(spoken, () => {
+      const autoListen = document.getElementById('voice-qa-auto-listen')?.checked;
+      if (autoListenIfEnabled && this.voiceQaActive && autoListen) {
+        this.startVoiceMic();
+      } else {
+        this.setVoiceQaStatus('Ready for your answer (click 🎤 Speak Answer or type below).');
+      }
+    });
+  }
+
+  startVoiceMic() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      this.setVoiceQaStatus('⚠️ Speech recognition is not supported in this browser. Please type your answer below.');
+      return;
+    }
+    if (this.voiceRecognition) {
+      try { this.voiceRecognition.stop(); } catch {}
+    }
+
+    const rec = new SpeechRec();
+    this.voiceRecognition = rec;
+    rec.lang = 'en-IN';
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+
+    this.setVoiceQaStatus('🎤 Listening... speak your answer clearly.');
+    rec.onresult = (event) => {
+      let transcript = '';
+      let isFinal = false;
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+        if (event.results[i].isFinal) isFinal = true;
+      }
+      const clean = transcript.trim();
+      this.setVoiceQaStatus(`🎤 Heard: "${clean}"`);
+      if (isFinal) {
+        if (/^(skip|next question)$/i.test(clean)) {
+          this.nextVoiceQuestion(true);
+          return;
+        }
+        const ansEl = document.getElementById('voice-qa-answer');
+        if (ansEl) ansEl.value = clean;
+        this.setVoiceQaStatus(`✅ Captured: "${clean}". Click <strong>Save to Memory &amp; Next</strong> (or edit below).`);
+      }
+    };
+    rec.onerror = (ev) => {
+      this.setVoiceQaStatus(`Mic error: ${ev.error}. You can click 🎤 Speak Answer again or type below.`);
+    };
+    rec.start();
+  }
+
+  async saveVoiceQaAnswer() {
+    const item = this.voiceQaQueue[this.voiceQaIndex];
+    const ansEl = document.getElementById('voice-qa-answer');
+    const answer = (ansEl?.value || '').trim();
+    if (!item || !answer) {
+      this.setVoiceQaStatus('⚠️ Please speak or type an answer first.');
+      return;
+    }
+
+    const res = await fetch('/api/unfilled-questions/resolve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: item.id,
+        question: item.question || item.label,
+        answer,
+        inputType: item.inputType || 'text',
+        saveAsRule: true
+      })
+    }).then(r => r.json());
+
+    if (res && res.success) {
+      this.showToast(`💾 Saved to AI Memory: "${answer}"`, 'success');
+      this.voiceQaQueue.splice(this.voiceQaIndex, 1);
+      if (this.voiceQaIndex >= this.voiceQaQueue.length) this.voiceQaIndex = 0;
+      this.renderVoiceQaCard();
+      if (this.loadUnfilledQuestions) this.loadUnfilledQuestions();
+      if (this.voiceQaActive && this.voiceQaQueue.length > 0) {
+        this.speakText('Saved!', () => this.speakCurrentVoiceQuestion(true));
+      } else if (this.voiceQaActive) {
+        this.stopVoiceQaSession();
+        this.speakText('All missing questions are now saved in memory!');
+      }
+    } else {
+      this.setVoiceQaStatus('❌ Failed to save: ' + (res?.error || 'Unknown error'));
+    }
+  }
+
+  async dismissVoiceQaQuestion() {
+    const item = this.voiceQaQueue[this.voiceQaIndex];
+    if (!item) return;
+    await fetch(`/api/unfilled-questions/${encodeURIComponent(item.id)}`, { method: 'DELETE' });
+    this.voiceQaQueue.splice(this.voiceQaIndex, 1);
+    if (this.voiceQaIndex >= this.voiceQaQueue.length) this.voiceQaIndex = 0;
+    this.renderVoiceQaCard();
+    if (this.voiceQaActive && this.voiceQaQueue.length > 0) {
+      this.speakCurrentVoiceQuestion(true);
+    }
+  }
+
+  nextVoiceQuestion(speak = false) {
+    if (!this.voiceQaQueue.length) return;
+    this.voiceQaIndex = (this.voiceQaIndex + 1) % this.voiceQaQueue.length;
+    this.renderVoiceQaCard();
+    if (speak && this.voiceQaActive) {
+      this.speakCurrentVoiceQuestion(true);
     }
   }
 }
